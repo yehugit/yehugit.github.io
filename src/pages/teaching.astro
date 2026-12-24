@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { lectures } from '../data/lectures.js';
+import { links, playlists } from '../data/site.js';
+const intro = ['The marketing process', 'Strategy, environment, and global markets', 'Understanding customers and market metrics', 'Consumer and business markets', 'Segmentation, targeting, and positioning', 'Products, services, brands, and new products', 'Pricing', 'Channels, retailing, and wholesaling', 'Advertising', 'Personal selling, sales promotion, and competition', 'Legal and ethical issues'];
+const taught = ['Empirical Models (doctoral)', 'Digital Marketing', 'Marketing Management', 'Marketing Research', 'New Product Development', 'Pricing', 'Quantitative Analysis (executive MBA and doctor of business administration)', 'International Marketing', 'Introduction to Marketing', 'Marketing Analytics'];
+---
+<Base title="Teaching" description="Free lecture videos, Excel workbooks, and study cards for Introduction to Marketing and Marketing Analytics by Ye Hu.">
+  <div class="wrap">
+    <div class="open"><h1>Teaching</h1><p>The videos, workbooks, and study cards from my courses are free to use, whether or not you are enrolled.</p></div>
+    <section class="course" id="intro">
+      <div><h2>Introduction to Marketing</h2>
+        <p>How firms create value for customers, from market research and buyer behavior to pricing, channels, promotion, and social media. Taught at the University of Houston as MARK 3336.</p>
+        <div class="btns"><a class="btn" href={playlists.intro}>Watch the lectures</a><a class="btn quiet" href="https://yehugit.github.io/marketing-study-cards/">Open the study cards</a></div></div>
+      <div><h3>Topics</h3><ul class="plain">{intro.map((t) => <li>{t}</li>)}</ul></div>
+    </section>
+    <section class="course" id="analytics">
+      <div><h2>Marketing Analytics</h2>
+        <p>A hands-on course built on Excel examples: marketing metrics first, then customer analytics, then pricing, distribution, promotion, and product decisions.</p>
+        <p>It demands weekly work. If you are looking for an easy marketing course, this is not it.</p>
+        <div class="btns"><a class="btn" href={playlists.analytics}>Watch the full playlist</a><a class="btn quiet" href="https://yehugit.github.io/marketing-analytics-workbooks/">Get the workbooks</a></div></div>
+      <div><h3>Videos by topic</h3>
+        {lectures.map(([title, vids]) => <details><summary>{title}<span class="soft">{vids.length} videos</span></summary><ul>{vids.map(([t, id]) => <li><a href={`https://youtu.be/${id}`}>{t}</a></li>)}</ul></details>)}
+      </div>
+    </section>
+    <section class="course">
+      <div><h2>More on YouTube</h2><p>Short lessons on marketing, pricing, and analytics, plus stories about how companies got where they are.</p></div>
+      <ul class="plain big"><li><a href={playlists.pricing}>Pricing</a></li><li><a href={playlists.stories}>Business Stories</a></li><li><a href={links.youtube}>The full channel</a></li></ul>
+    </section>
+    <section class="course">
+      <div><h2>Courses taught</h2><p>Undergraduate, MBA, executive, master's, and doctoral courses at the University of Houston, Purdue University, and the Wharton School of the University of Pennsylvania.</p></div>
+      <ul class="plain">{taught.map((t) => <li>{t}</li>)}</ul>
+    </section>
+  </div>
+</Base>
+<style>
+  .course { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); border-top: 3px solid var(--ink); padding-block: 1.8rem clamp(3rem, 6vw, 5rem); }
+  .course h2 { margin-bottom: 1.1rem; } .course h3 { margin-bottom: .8rem; }
+  .plain li { padding-block: .4rem; } .big li { font-size: 1.3rem; }
+  details { border-top: 1px solid var(--line); } details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding-block: .75rem; font-weight: 600; display: flex; justify-content: space-between; gap: 1rem; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { font-weight: 400; flex: none; } summary:hover { color: var(--red); }
+  details[open] summary { color: var(--red); }
+  details ul { padding: 0 0 1rem 1rem; } details li { padding-block: .3rem; }
+  @media (max-width: 48rem) { .course { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { site, links } from '../data/site.js';
+const { title, description = site.description, image = '/ye-hu.jpg' } = Astro.props;
+const full = title ? `${title} | Ye Hu` : 'Ye Hu | Professor of Marketing, University of Houston';
+const nav = [['Research', '/research/'], ['Teaching', '/teaching/'], ['Books', '/books/'], ['Conjoint', '/conjoint/'], ['About', '/about/']];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{full}</title>
+  <meta name="description" content={description}>
+  {site.draft && <meta name="robots" content="noindex">}
+  <link rel="canonical" href={new URL(path, Astro.site).href}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content={full}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={new URL(image, Astro.site).href}>
+  <meta name="theme-color" content="#c8102e">
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="brand" href="/"><Logo /><span>Ye Hu</span></a>
+    <nav class="nav" aria-label="Main">
+      {nav.map(([t, h]) => <a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{t}</a>)}
+    </nav>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot"><div class="wrap">
+    <p>Ye Hu, Professor of Marketing<br>C. T. Bauer College of Business, University of Houston</p>
+    <div class="linkrow">
+      <a href={links.scholar}>Google Scholar</a><a href={links.orcid}>ORCID</a><a href={links.linkedin}>LinkedIn</a><a href={links.youtube}>YouTube</a><a href={links.github}>GitHub</a>
+    </div>
+  </div></footer>
+</body>
+</html>

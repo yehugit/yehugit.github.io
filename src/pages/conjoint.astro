@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { links } from '../data/site.js';
+import { papers, curl } from '../data/papers.js';
+const mine = ['vaccine-framing', 'learning-based-conjoint', 'behavioral-regularities-conjoint'].map((s) => papers.find((p) => p.slug === s));
+---
+<Base title="Conjoint analysis" description="Conjoint analysis (discrete choice experiments) research and consulting by Ye Hu, with a mobile-friendly interface to try.">
+  <div class="wrap">
+    <div class="open"><h1>Conjoint analysis</h1><p>Show people realistic choices, watch what they pick, and work out what each feature is worth to them.</p></div>
+    <div class="two">
+      <div>
+        <p>Conjoint analysis, also called a discrete choice experiment, is one of the most successful tools in marketing research. Companies use it for product design, pricing, market segmentation, and valuing brands and intellectual property. It is also used in transportation, hospitality, automotive engineering, public health, psychology, and lawsuits.</p>
+        <p>I have extensive experience designing and running these studies, and I consult on them.</p>
+        <div class="btns"><a class="btn" href={links.linkedin}>Ask about consulting</a><a class="btn quiet" href="http://conjoint.hexadecanalytics.com">Try the survey interface</a></div>
+      </div>
+      <div><h2>My papers that use it</h2><ul>{mine.map((p) => <li><a href={`/research/${p.slug}/`}>{curl(p.title)}</a><span class="soft">{p.journal}, {p.year}</span></li>)}</ul></div>
+    </div>
+  </div>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); border-top: 3px solid var(--ink); padding-top: 1.8rem; }
+  h2 { font-size: 1.7rem; margin-bottom: 1rem; }
+  li { margin-bottom: 1.2rem; } li a { font-weight: 600; } li span { display: block; }
+  @media (max-width: 48rem) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>

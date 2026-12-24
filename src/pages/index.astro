@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { papers } from '../data/papers.js';
+import { links, playlists, site } from '../data/site.js';
+import { curl } from '../data/papers.js';
+const shown = papers.filter((p) => p.poster === p.slug);
+const picks = ['auction-bidding-experience', 'reference-prices-gift-giving', 'experienced-gamblers-slot-machines', 'product-variety-collocation'].map((s) => papers.find((p) => p.slug === s));
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Ye Hu', jobTitle: 'Professor of Marketing', url: site.url, worksFor: { '@type': 'CollegeOrUniversity', name: 'University of Houston' }, sameAs: Object.values(links) };
+---
+<Base>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
+  <section class="wrap hero">
+    <div class="who">
+      <h1>Ye Hu</h1>
+      <p class="lead">I study how people choose, rate, and pay, using evidence from casinos, movie screens, auctions, and store shelves.</p>
+      <p class="post">Professor of Marketing, C. T. Bauer College of Business, University of Houston</p>
+    </div>
+    <img src="/ye-hu.jpg" width="623" height="768" alt="Ye Hu in his office, in front of a bookcase">
+  </section>
+
+  <section class="wall" aria-labelledby="posters">
+    <div class="wrap wallhead">
+      <h2 id="posters">Every paper gets a movie poster</h2>
+      <div class="move"><button type="button" data-move="-1" aria-label="Show previous posters">&lsaquo;</button><button type="button" data-move="1" aria-label="Show more posters">&rsaquo;</button></div>
+    </div>
+    <ul class="rail" tabindex="0" aria-label="Paper posters">
+      {shown.map((p, i) => <li><a href={`/research/${p.slug}/`}>
+        <img src={`/posters/${p.poster}.jpg`} height="768" width="505" alt={`Poster: ${curl(p.posterTitle)}`} loading={i < 5 ? 'eager' : 'lazy'}>
+        <span>{p.journal}, {p.year}</span></a></li>)}
+    </ul>
+  </section>
+
+  <section class="section"><div class="wrap found">
+    <h2>What the research found</h2>
+    <ul>
+      {picks.map((p) => <li><a href={`/research/${p.slug}/`}>{curl(p.headline)}</a><span class="soft">{p.journal}, {p.year}</span></li>)}
+    </ul>
+    <p><a href="/research/">See all {papers.length} articles</a></p>
+  </div></section>
+
+  <section class="section"><div class="wrap learn">
+    <h2>Learn marketing for free</h2>
+    <div class="cols">
+      <div><h3><a href={playlists.intro}>Introduction to Marketing</a></h3><p>Lecture videos for the full course, with study cards for every chapter.</p></div>
+      <div><h3><a href="/teaching/#analytics">Marketing Analytics</a></h3><p>Work through real marketing problems in Excel, one short video at a time.</p></div>
+      <div><h3><a href={playlists.pricing}>Pricing</a></h3><p>How firms set prices, and how to find the best one.</p></div>
+      <div><h3><a href={playlists.stories}>Business Stories</a></h3><p>What companies did, and the marketing behind it.</p></div>
+    </div>
+  </div></section>
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(15rem, 27vw, 22rem); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; padding-block: clamp(1rem, 3vw, 2.5rem) clamp(2.5rem, 5vw, 4rem); }
+  h1 { font-size: clamp(6.5rem, 21vw, 18rem); font-stretch: 62%; font-weight: 850; line-height: .8; letter-spacing: -.02em; margin-left: -.03em; color: var(--red); }
+  .lead { font-size: clamp(1.35rem, 2.3vw, 1.85rem); line-height: 1.3; margin: clamp(1.8rem, 4vw, 3.2rem) 0 1rem; max-width: 31ch; font-weight: 500; }
+  .post { margin: 0; color: var(--soft); max-width: 44ch; }
+  .wall { background: var(--wall); padding-block: clamp(2rem, 4vw, 3.2rem) clamp(1.5rem, 3vw, 2.5rem); }
+  .wallhead { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .move { display: flex; gap: .5rem; }
+  .move button { width: 2.9rem; height: 2.9rem; font: 400 1.9rem/1 'Archivo Variable', sans-serif; background: var(--white); color: var(--ink); border: 0; cursor: pointer; padding-bottom: .3rem; }
+  .move button:hover { background: var(--red); color: var(--white); }
+  .rail { display: flex; gap: clamp(1rem, 2vw, 1.75rem); overflow-x: auto; scroll-snap-type: x proximity; padding: .3rem max(var(--gutter), calc((100vw - var(--wide)) / 2)) 1.2rem; scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wide)) / 2)); scrollbar-color: var(--soft) transparent; }
+  .rail li { flex: none; scroll-snap-align: start; }
+  .rail a { display: block; text-decoration: none; }
+  .rail img { height: clamp(19rem, 36vw, 27rem); width: auto; box-shadow: 0 1px 2px rgb(43 48 53 / .35), 0 10px 22px -10px rgb(43 48 53 / .55); }
+  .rail span { display: block; margin-top: .8rem; font-size: .95rem; line-height: 1.35; width: 0; min-width: 100%; }
+  .rail a:hover span { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .found { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); }
+  .found li { padding-block: 0 1.7rem; }
+  .found li a { display: block; font-size: clamp(1.5rem, 2.8vw, 2.25rem); font-stretch: 80%; font-weight: 600; line-height: 1.16; text-decoration: none; text-wrap: balance; margin-bottom: .4rem; }
+  .found li a:hover { text-decoration: underline; text-decoration-color: var(--red); }
+  .found p { grid-column: 2; margin: 0; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: 2rem; }
+  .cols > div { border-top: 3px solid var(--ink); padding-top: 1rem; }
+  .cols p { margin: .6rem 0 0; }
+  .learn h2 { margin-bottom: 1.6rem; }
+  @media (max-width: 48rem) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero img { width: 11rem; grid-row: 1; justify-self: end; margin-bottom: -8.2rem; }
+    h1 { font-size: 40vw; max-width: 60%; }
+    .found { grid-template-columns: minmax(0, 1fr); } .found p { grid-column: 1; }
+    .move { display: none; }
+  }
+</style>
+<script>
+  const rail = document.querySelector('.rail');
+  document.querySelectorAll<HTMLButtonElement>('[data-move]').forEach((b) => b.addEventListener('click', () => {
+    rail?.scrollBy({ left: Number(b.dataset.move) * rail.clientWidth * 0.7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+</script>

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { honors, links } from '../data/site.js';
+import { dash } from '../data/papers.js';
+---
+<Base title="About" description="Biography, education, and honors of Ye Hu, Professor of Marketing at the University of Houston.">
+  <div class="wrap">
+    <div class="intro">
+      <div class="open"><h1>About</h1>
+        <p>I am Professor of Marketing at the C. T. Bauer College of Business, University of Houston.</p>
+        <p>My research covers culture and policy in the marketplace, conjoint analysis, reviews by consumers and critics, social influence and social media, online search, and the automotive industry.</p>
+        <div class="btns"><a class="btn" href={links.linkedin}>Connect on LinkedIn</a><a class="btn quiet" href={links.scholar}>See citations on Google Scholar</a></div>
+      </div>
+      <img src="/ye-hu.jpg" width="623" height="768" alt="Ye Hu in his office, in front of a bookcase">
+    </div>
+    <section><h2>Education</h2><dl>
+      <dt>University of Pennsylvania</dt><dd>Ph.D. in Marketing and M.A. in Statistics, The Wharton School</dd>
+      <dt>Tsinghua University</dt><dd>B.Eng. in Automotive Engineering and B.Econ. in Enterprise Management</dd>
+    </dl></section>
+    <section><h2>Honors and awards</h2><dl>{honors.map(([y, t]) => <><dt>{dash(y)}</dt><dd>{t}</dd></>)}</dl></section>
+  </div>
+</Base>
+<style>
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) clamp(13rem, 24vw, 20rem); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; margin-bottom: 3rem; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 1rem clamp(2rem, 5vw, 5rem); border-top: 3px solid var(--ink); padding-block: 1.6rem 3.2rem; }
+  dl { margin: 0; display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .8rem 1.5rem; }
+  dt { font-weight: 600; } dd { margin: 0; }
+  @media (max-width: 48rem) { .intro, section { grid-template-columns: minmax(0, 1fr); } .intro img { width: 13rem; } dl { grid-template-columns: 1fr; gap: .1rem; } dd { margin-bottom: .9rem; } }
+</style>

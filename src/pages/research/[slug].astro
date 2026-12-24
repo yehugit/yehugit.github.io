@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import { papers, dash, curl, joinNames, citation, bibtex } from '../../data/papers.js';
+export function getStaticPaths() {
+  return papers.map((p, i) => ({ params: { slug: p.slug }, props: { p, newer: papers[i - 1], older: papers[i + 1] } }));
+}
+const { p, newer, older } = Astro.props;
+const cite = citation(p);
+const bib = `data:text/plain;charset=utf-8,${encodeURIComponent(bibtex(p))}`;
+const m = p.where.match(/^(\d+)(?: \((\d+)\))?/);
+---
+<Base title={curl(p.title)} description={p.headline ? curl(p.headline) : undefined} image={`/posters/${p.poster}.jpg`}>
+  <Fragment slot="head">
+    <meta name="citation_title" content={p.title}>
+    {p.authors.map((a) => <meta name="citation_author" content={a}>)}
+    <meta name="citation_publication_date" content={String(p.year)}>
+    <meta name="citation_journal_title" content={p.journal}>
+    {m && <meta name="citation_volume" content={m[1]}>}
+    {m && m[2] && <meta name="citation_issue" content={m[2]}>}
+  </Fragment>
+  <article class="wrap paper">
+    <img class="poster" src={`/posters/${p.poster}.jpg`} width="505" height="768" alt={`Movie-style poster titled ${curl(p.posterTitle)}`}>
+    <div>
+      <h1>{curl(p.title)}</h1>
+      <p class="names">{joinNames(p.authors)}{p.equal && ' (equal authorship)'}</p>
+      <p class="soft"><i>{p.journal}</i>, {p.year}, {dash(p.where)}</p>
+      {p.note && <p class="award">{p.note}</p>}
+      {p.headline && <p class="head">{curl(p.headline)}</p>}
+      <div class="btns"><a class="btn" href={p.link}>{p.linktext}</a><button class="btn quiet" type="button" id="copy" data-cite={cite}>Copy citation</button><a class="btn quiet" href={bib} download={`${p.slug}.bib`}>Download BibTeX</a></div>
+      {p.abstract && <section><h2>Abstract</h2>{p.abstract.split('\n\n').map((t) => <p>{curl(t)}</p>)}</section>}
+    </div>
+  </article>
+  <nav class="wrap more" aria-label="More papers">
+    {newer ? <a href={`/research/${newer.slug}/`}><span class="soft">Newer</span>{curl(newer.title)}</a> : <span></span>}
+    {older ? <a href={`/research/${older.slug}/`}><span class="soft">Older</span>{curl(older.title)}</a> : <span></span>}
+  </nav>
+</Base>
+<style>
+  .paper { display: grid; grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem); padding-top: clamp(1rem, 3vw, 2.5rem); }
+  .poster { position: sticky; top: 1.5rem; width: 100%; }
+  h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 1.2rem; }
+  .names { margin-bottom: .2rem; } .paper .soft { margin-bottom: .2rem; }
+  .head { font-size: 1.35rem; line-height: 1.4; font-weight: 500; margin-top: 1.5rem; max-width: 38ch; }
+  section h2 { font-size: 1.7rem; margin: 2.6rem 0 .8rem; }
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 4rem; }
+  .more a { border-top: 3px solid var(--ink); padding-top: .9rem; text-decoration: none; font-weight: 600; line-height: 1.35; }
+  .more a span { display: block; font-weight: 400; }
+  @media (max-width: 48rem) { .paper { grid-template-columns: minmax(0, 1fr); } .poster { position: static; max-width: 15rem; } }
+</style>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('#copy');
+  b?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.cite!); b.textContent = 'Citation copied'; }
+    catch { b.textContent = 'Copy blocked by browser'; }
+    setTimeout(() => (b.textContent = 'Copy citation'), 2500);
+  });
+</script>
