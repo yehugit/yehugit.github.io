@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
-import { site, links } from '../data/site.js';
+import { site, links, email } from '../data/site.js';
 const { title, description = site.description, image = '/ye-hu.jpg' } = Astro.props;
 const full = title ? `${title} | Ye Hu` : 'Ye Hu | Professor of Marketing, University of Houston';
 const nav = [['Research', '/research/'], ['Teaching', '/teaching/'], ['Books', '/books/'], ['Conjoint', '/conjoint/'], ['About', '/about/']];
@@ -33,7 +33,7 @@ const path = Astro.url.pathname;
   </header>
   <main id="main"><slot /></main>
   <footer class="foot"><div class="wrap">
-    <p>Ye Hu, Professor of Marketing<br>C. T. Bauer College of Business, University of Houston</p>
+    <p>Ye Hu, Professor of Marketing<br>C. T. Bauer College of Business, University of Houston<br><a href={`mailto:${email}`}>{email}</a></p>
     <div class="linkrow">
       <a href={links.scholar}>Google Scholar</a><a href={links.orcid}>ORCID</a><a href={links.linkedin}>LinkedIn</a><a href={links.youtube}>YouTube</a><a href={links.github}>GitHub</a>
     </div>

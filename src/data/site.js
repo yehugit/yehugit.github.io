@@ -7,6 +7,8 @@ export const site = {
   description: 'Ye Hu is Professor of Marketing at the C. T. Bauer College of Business, University of Houston. Research, teaching, books, and free marketing videos.',
 };
 
+export const email = 'yehu@uh.edu';
+
 export const links = {
   scholar: 'https://scholar.google.com/citations?user=E73N7H0AAAAJ&hl=en',
   orcid: 'https://orcid.org/0000-0003-1213-8501',

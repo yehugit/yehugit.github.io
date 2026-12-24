@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { papers } from '../data/papers.js';
-import { links, playlists, site } from '../data/site.js';
+import { links, playlists, site, email } from '../data/site.js';
 import { curl } from '../data/papers.js';
 const shown = papers.filter((p) => p.poster === p.slug);
 const picks = ['auction-bidding-experience', 'reference-prices-gift-giving', 'experienced-gamblers-slot-machines', 'product-variety-collocation'].map((s) => papers.find((p) => p.slug === s));
-const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Ye Hu', jobTitle: 'Professor of Marketing', url: site.url, worksFor: { '@type': 'CollegeOrUniversity', name: 'University of Houston' }, sameAs: Object.values(links) };
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Ye Hu', jobTitle: 'Professor of Marketing', email, url: site.url, worksFor: { '@type': 'CollegeOrUniversity', name: 'University of Houston' }, sameAs: Object.values(links) };
 ---
 <Base>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
