@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { textbook } from '../data/site.js';
 ---
 <Base title="Books" description="Marketing analytics books by Ye Hu, with free companion workbooks, data, and code.">
   <div class="wrap">
@@ -8,7 +9,7 @@ import Base from '../layouts/Base.astro';
       <h2>Marketing Analytics in Excel</h2>
       <div><p>Learn marketing analytics by doing it: advertising returns, customer lifetime value, pricing, sales force allocation, experiments, regression, and conjoint analysis, each worked in a spreadsheet.</p>
         <p class="soft">ISBN 979-8167152199</p>
-        <div class="btns"><a class="btn" href="https://www.amazon.com/dp/B0HQBSD7PY">Find it on Amazon</a><a class="btn quiet" href="https://yehugit.github.io/marketing-analytics-workbooks/">Get the workbooks</a></div></div>
+        <div class="btns"><a class="btn" href={textbook}>Find it on Amazon</a><a class="btn quiet" href="https://yehugit.github.io/marketing-analytics-workbooks/">Get the workbooks</a></div></div>
     </section>
     <section>
       <h2>Marketing Analytics with Vibe Coding</h2>

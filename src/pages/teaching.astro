@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { lectures } from '../data/lectures.js';
-import { links, playlists } from '../data/site.js';
+import { links, playlists, textbook } from '../data/site.js';
 const intro = ['The marketing process', 'Strategy, environment, and global markets', 'Understanding customers and market metrics', 'Consumer and business markets', 'Segmentation, targeting, and positioning', 'Products, services, brands, and new products', 'Pricing', 'Channels, retailing, and wholesaling', 'Advertising', 'Personal selling, sales promotion, and competition', 'Legal and ethical issues'];
 const taught = ['Empirical Models (doctoral)', 'Digital Marketing', 'Marketing Management', 'Marketing Research', 'New Product Development', 'Pricing', 'Quantitative Analysis (executive MBA and doctor of business administration)', 'International Marketing', 'Introduction to Marketing', 'Marketing Analytics'];
 ---
@@ -18,7 +18,7 @@ const taught = ['Empirical Models (doctoral)', 'Digital Marketing', 'Marketing M
       <div><h2>Marketing Analytics</h2>
         <p>A hands-on course built on Excel examples: marketing metrics first, then customer analytics, then pricing, distribution, promotion, and product decisions.</p>
         <p>It demands weekly work. If you are looking for an easy marketing course, this is not it.</p>
-        <div class="btns"><a class="btn" href={playlists.analytics}>Watch the full playlist</a><a class="btn quiet" href="https://yehugit.github.io/marketing-analytics-workbooks/">Get the workbooks</a></div></div>
+        <div class="btns"><a class="btn" href={playlists.analytics}>Watch the full playlist</a><a class="btn quiet" href={textbook}>Get the textbook</a><a class="btn quiet" href="https://yehugit.github.io/marketing-analytics-workbooks/">Get the workbooks</a></div></div>
       <div><h3>Videos by topic</h3>
         {lectures.map(([title, vids]) => <details><summary>{title}<span class="soft">{vids.length} videos</span></summary><ul>{vids.map(([t, id]) => <li><a href={`https://youtu.be/${id}`}>{t}</a></li>)}</ul></details>)}
       </div>
