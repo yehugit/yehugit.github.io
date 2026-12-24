@@ -10,6 +10,7 @@ Source for the academic website of Ye Hu, built with [Astro](https://astro.build
 | Honors, working papers, profile links, playlists | `src/data/site.js` |
 | Marketing Analytics lecture videos | `src/data/lectures.js` |
 | Page text | the matching file in `src/pages/` |
+| Google Analytics (all sites under dryehu.com) | `public/analytics.js` |
 | Colors and type | `src/styles/global.css` |
 | Posters | `public/posters/` (1024 x 1536) and `public/posters/small/` (600 x 900), named after the paper's `slug` |
 

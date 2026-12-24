@@ -21,19 +21,7 @@ const path = Astro.url.pathname;
   <meta property="og:description" content={description}>
   <meta property="og:image" content={new URL(image, Astro.site).href}>
   <meta name="theme-color" content="#c8102e">
-  {site.analytics && <script is:inline define:vars={{ id: site.analytics }}>
-    // Count visits on the live site only, not local previews.
-    if (/(^|\.)dryehu\.com$/.test(location.hostname)) {
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-      document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
-      window.gtag('js', new Date());
-      window.gtag('config', id);
-    }
-  </script>}
+  <script is:inline src="/analytics.js" async></script>
   <slot name="head" />
 </head>
 <body>
