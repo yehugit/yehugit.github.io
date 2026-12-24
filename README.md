@@ -13,9 +13,9 @@ Source for the academic website of Ye Hu, built with [Astro](https://astro.build
 | Colors and type | `src/styles/global.css` |
 | Posters | `public/posters/` (1024 x 1536) and `public/posters/small/` (600 x 900), named after the paper's `slug` |
 
-## Going live at dryehu.com
+## Address
 
-In `src/data/site.js`, set `url` to `https://dryehu.com` and `draft` to `false`. While `draft` is true, the pages ask search engines not to list them.
+The site is served at https://dryehu.com. The domain is set in this repository under Settings > Pages, and its DNS records are managed at WordPress.com. Other repositories with GitHub Pages appear under the same domain, such as dryehu.com/marketing-study-cards/.
 
 ## Preview on a computer
 

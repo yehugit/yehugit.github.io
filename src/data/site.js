@@ -1,8 +1,7 @@
-// Site-wide settings. Set "draft" to false when the site goes live at dryehu.com
-// and change "url" to https://dryehu.com at the same time.
+// Site-wide settings. Setting "draft" to true asks search engines not to list the site.
 export const site = {
-  url: 'https://yehugit.github.io',
-  draft: true,
+  url: 'https://dryehu.com',
+  draft: false,
   name: 'Ye Hu',
   description: 'Ye Hu is Professor of Marketing at the C. T. Bauer College of Business, University of Houston. Research, teaching, books, and free marketing videos.',
 };
