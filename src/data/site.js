@@ -17,6 +17,7 @@ export const links = {
 
 const list = (id) => `https://www.youtube.com/playlist?list=${id}`;
 export const textbook = 'https://www.amazon.com/dp/B0HQBSD7PY';
+export const vibeBook = 'https://link.amazon/B0emuDHpP';
 export const playlists = {
   intro: list('PL5jUE3nEkgvW6ZNBFJvv1TFOCBcBJXG6v'),
   analytics: list('PL5jUE3nEkgvVYaz7esB8y5150UDR-HJaw'),

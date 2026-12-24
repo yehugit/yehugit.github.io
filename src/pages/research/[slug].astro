@@ -19,7 +19,7 @@ const m = p.where.match(/^(\d+)(?: \((\d+)\))?/);
     {m && m[2] && <meta name="citation_issue" content={m[2]}>}
   </Fragment>
   <article class="wrap paper">
-    <img class="poster" src={`/posters/${p.poster}.jpg`} width="505" height="768" alt={`Movie-style poster titled ${curl(p.posterTitle)}`}>
+    <img class="poster" src={`/posters/${p.poster}.jpg`} width="1024" height="1536" alt={`Movie-style poster titled ${curl(p.posterTitle)}`}>
     <div>
       <h1>{curl(p.title)}</h1>
       <p class="names">{joinNames(p.authors)}{p.equal && ' (equal authorship)'}</p>

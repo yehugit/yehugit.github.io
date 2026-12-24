@@ -17,7 +17,7 @@ import { workingPapers } from '../../data/site.js';
     </form>
     <ol class="list">
       {papers.map((p) => <li data-topics={p.topics.join('|')} data-text={`${p.title} ${p.authors.join(' ')} ${p.journal} ${p.year} ${p.headline} ${p.posterTitle}`.toLowerCase()}>
-        <a class="thumb" href={`/research/${p.slug}/`} tabindex="-1" aria-hidden="true"><img src={`/posters/${p.poster}.jpg`} alt="" loading="lazy" width="505" height="768"></a>
+        <a class="thumb" href={`/research/${p.slug}/`} tabindex="-1" aria-hidden="true"><img src={`/posters/small/${p.poster}.webp`} alt="" loading="lazy" width="600" height="900"></a>
         <div>
           <h2><a href={`/research/${p.slug}/`}>{curl(p.title)}</a></h2>
           {p.headline && <p class="head">{curl(p.headline)}</p>}

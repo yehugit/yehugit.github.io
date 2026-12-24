@@ -154,7 +154,7 @@
   "abstract": "Research Summary: This study investigates incumbent responses to a main rival's exit. We argue that longtime rivals have developed an equilibrium by offering a mix of overlapping and unique products and by choosing geographic proximity to each other. A rival's exit, however, disrupts this equilibrium and motivates surviving firms to expand in both product and geographic spaces to seek a new equilibrium. Using data from all U.S. Best Buy stores before and after the exit of Circuit City, we find that Best Buy uses product variety expansion as its major response in markets where Circuit City was colocated, but it more often responds by opening new stores in non-colocated markets. Regardless of preexisting market structures, the magnitude of product variety expansion decreases with the opening of new stores.\n\nManagerial Summary: How do surviving firms respond to a major rival's exit? By studying Best Buy's responses to Circuit City's withdrawal, we find the survivor expands in both product space (increasing product variety) and geographic space (opening new stores), due to two motives. First, the survivor strives to fill in \"holes\" left in the market. Second, the survivor experiences uncertainty in the postexit world wherein its reference point is gone, threat of potential entry looms, and it lacks information about new entrants. Thus, it must deter potential entry ex ante by preempting many prime product and geographic locations. Best Buy also responds according to preexisting market structures, primarily through product variety expansion in markets wherein Circuit City was colocated and through opening new stores in non-colocated markets.",
   "note": "",
   "poster": "responses-to-rival-exit",
-  "posterTitle": "Retail Rivals: The Exit Strategy",
+  "posterTitle": "The Last Store Standing",
   "equal": true
  },
  {
@@ -177,7 +177,7 @@
   "abstract": "Consumers often consider multiple alternatives from the same product category prior to making a purchase. Uncovering the predominant patterns of such co-considerations can help businesses learn more about the competitive structure of the market in the mind of the consumer. Extant research has shown that various types of online and offline consumer activity data (e.g., shopping baskets, search and browsing histories, social media mentions) can be used to infer product co-considerations. In this paper, we study a case of uncovering co-consideration patterns using a massive dataset of online price quote requests from U.S. auto shoppers. The main challenge we face is that, for privacy protection, no unique individual identifier (anonymous or otherwise) is contained in the data. Such a data deficiency prevents us from using existing methods such as affinity analysis for inferring co-considerations. However, by leveraging spatiotemporal patterns in the data, we manage to probabilistically uncover the predominant patterns of co-considerations in the U.S. auto market. As a validation and illustration of its usefulness, we embed the inferred market structure in a sales response model and show a substantial improvement in predictive performance.",
   "note": "",
   "poster": "product-co-consideration",
-  "posterTitle": "Uncover the Patterns",
+  "posterTitle": "The Shortlist",
   "equal": false
  },
  {
@@ -247,7 +247,7 @@
   "abstract": "Unlike sales data, data on intermediate stages of the purchase funnel (e.g., how many consumers have searched for information about a product before purchase) are much more difficult to acquire. Consequently, most advertising response models have focused directly on sales and ignored other purchase funnel activities. The authors demonstrate, in the context of the U.S. automotive market, how consumer online search volume data from Google Trends can be combined with sales data to decompose advertising's overall impact into two underlying components: its impacts on (1) generating consumer interest in prepurchase information search and (2) converting that interest into sales. The authors show that this decompositional approach, implemented through a novel state-space model that simultaneously examines sales and search volumes, offers important advantages over a benchmark model that considers sales data alone. First, the approach improves goodness-of-fit, both in and out of sample. Second, it improves diagnosticity by distinguishing advertising effectiveness in interest generation from its effectiveness in interest conversion. Third, the authors find that overall advertising elasticity can be biased if researchers consider only sales data.",
   "note": "",
   "poster": "decomposing-advertising",
-  "posterTitle": "Decomposing the Impact of Advertising",
+  "posterTitle": "The Double Life of an Ad",
   "equal": false
  },
  {
@@ -272,7 +272,7 @@
   "abstract": "The authors examine the role of external reference prices in a unique form of gift giving behaviour--online gift registries. A Hierarchical Bayesian analysis of fulfilment data from 555 online wedding registries reveals the probability of a gift fulfilment follows a bimodal distribution around the gift registry's average price. This is consistent with the hypothesis that online gift purchases are driven by the average price of the registry, which serves as the reference price, and two competing motivations among gift givers. These motivations are a desire for social benefits (e.g., to enhance the relationship) and a desire to limit monetary costs (e.g., to save money). The former motivation favours gifts with higher than average prices; whereas the latter favours those with lower than average prices. Because an average priced gift does not appeal to either segment, its fulfilment probability is relatively low. Finally, because gifts with extremely high or extremely low prices have less appeal for each segment, the fulfilment probability curve is bimodal.",
   "note": "",
   "poster": "reference-prices-gift-giving",
-  "posterTitle": "How Do External Reference Prices Influence Online Gift Giving?",
+  "posterTitle": "The Average Gift",
   "equal": false
  },
  {
@@ -296,7 +296,7 @@
   "abstract": "Product variety is an important strategic tool that firms can use to attract customers and respond to competition. This study focuses on the retail industry and investigates how stores manage their product variety, contingent on the presence of competition and their actual distance from rivals. Using a unique data set that contains all Best Buy and Circuit City stores in the United States, the authors find that a store's product variety (i.e., number of stock-keeping units) increases if a rival store exists in its market but, in the presence of such competition, decreases when the rival store is collocated (within one mile of the focal store). Moreover, collocated rival stores tend to differentiate themselves by overlapping less in product range than do noncollocated rivals. This smaller and more differentiated product variety may be because of coordinated interactions between collocated stores. In summary, this paper presents evidence of both coordination and competition in retailers' use of product variety.",
   "note": "",
   "poster": "product-variety-collocation",
-  "posterTitle": "Retail Rivals",
+  "posterTitle": "Within a Mile",
   "equal": false
  },
  {
@@ -318,7 +318,7 @@
   "abstract": "Using book review data on Amazon.com, the authors extend current research into online consumer reviews by empirically investigating the context dependence effect in the review writing process. They find that when product quality remains constant, later reviews tend to differ from previously posted ones, and the difference is moderated by the popularity of the product, the variance of previous reviews, whether later reviews explicitly refer to previous reviews, and the age of the product and the reviews. This phenomenon can be explained by both consumer expectation and self-selection effects in review writing. The implications of this research can help practitioners understand the reviewing process and provide some guidelines for improving the objectivity of online product reviews.",
   "note": "",
   "poster": "context-dependent-reviews",
-  "posterTitle": "Contextual Effects",
+  "posterTitle": "The Next Review",
   "equal": true
  },
  {
@@ -342,7 +342,7 @@
   "abstract": "There has been little research on how market disruptions affect customer-brand relationships and how firms can sustain brand loyalty when disruptions occur. Drawing from social identity theory and the brand loyalty literature, the authors propose a conceptual framework to examine these issues in a specific market disruption, namely, the introduction of a radically new brand. The framework focuses on the time-varying effects of customers' identification with and perceived value of the incumbent relative to the new brand on switching behavior. The authors divert from the conventional economic perspective of treating brand switching as functional utility maximization to propose that brand switching can also result from customers' social mobility between brand identities. The results from longitudinal data of 679 customers during the launch of the iPhone in Spain show that both relative customer-brand identification and relative perceived value of the incumbent inhibit switching behavior, but their effects vary over time. Relative customer-brand identification with the incumbent apparently exerts a stronger longitudinal restraint on switching behavior than relative perceived value of the incumbent. The study has important strategic implications for devising customer relationship strategies and brand investment.",
   "note": "",
   "poster": "resistance-to-brand-switching",
-  "posterTitle": "Resistance to Brand Switching",
+  "posterTitle": "Hard to Leave",
   "equal": false
  },
  {
@@ -411,7 +411,7 @@
   "abstract": "",
   "note": "",
   "poster": "tv-advertising-tests",
-  "posterTitle": "Ad Impact: The 15-Year Test",
+  "posterTitle": "The 15-Year Test",
   "equal": false
  },
  {
@@ -434,7 +434,7 @@
   "abstract": "An analysis is performed on the results of 241 real world TV advertising tests conducted by Information Resources, Inc. between 1989 and 2003 to partially update the findings of Lodish et al. [Journal of Marketing Research 32, 2 (1995): 125-39]. Two types of market test results, BehaviorScan and Matched-Market, are analyzed. Overall, the improvement of TV advertising sales effectiveness because of media weight increase is significantly larger than zero for established products, which is different from Lodish et al.'s finding. A further analysis indicates that such significance is mainly driven by more recent tests. A comparison between the new results and Lodish et al. reveals a significant increase in the average advertising effectiveness for tests completed after 1995. The new data still suggest (as did the original data) that it is of great managerial interest to identify advertising effectiveness before launching advertising campaigns.",
   "note": "Journal of Advertising Research Best Paper of 2007",
   "poster": "tv-advertising-tests",
-  "posterTitle": "Ad Impact: The 15-Year Test",
+  "posterTitle": "The 15-Year Test",
   "equal": false
  },
  {

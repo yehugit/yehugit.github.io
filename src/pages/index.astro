@@ -25,7 +25,7 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Ye 
     </div>
     <ul class="rail" tabindex="0" aria-label="Paper posters">
       {shown.map((p, i) => <li><a href={`/research/${p.slug}/`}>
-        <img src={`/posters/${p.poster}.jpg`} height="768" width="505" alt={`Poster: ${curl(p.posterTitle)}`} loading={i < 5 ? 'eager' : 'lazy'}>
+        <img src={`/posters/small/${p.poster}.webp`} width="600" height="900" alt={`Poster: ${curl(p.posterTitle)}`} loading={i < 5 ? 'eager' : 'lazy'}>
         <span>{p.journal}, {p.year}</span></a></li>)}
     </ul>
   </section>
