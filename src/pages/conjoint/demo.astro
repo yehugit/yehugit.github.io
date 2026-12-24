@@ -1,0 +1,196 @@
+---
+// The sample survey. It stands alone, with no site menus, so it looks the way a real study does.
+// Nothing is saved or sent: answers live in this page's memory and vanish when it closes.
+import '@fontsource-variable/figtree';
+import { email } from '../../data/site.js';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sample survey: toothpaste</title>
+  <meta name="description" content="A sample conjoint survey (discrete choice experiment) that works on any phone.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300677d'/%3E%3Cpath d='M9 16.500l5 5 9-11' fill='none' stroke='white' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script is:inline src="/analytics.js" async></script>
+</head>
+<body>
+  <header><div class="in"><span>Sample survey</span><span class="demo">Demo: nothing is saved</span></div>
+    <div class="track" role="progressbar" aria-label="Survey progress" aria-valuemin="0" aria-valuemax="100"><i></i></div></header>
+  <main id="app" data-email={email}><noscript><p>This sample survey needs JavaScript.</p></noscript></main>
+</body>
+</html>
+<script>
+  import { product, features, groups, habits } from '../../data/conjoint.js';
+  const app = document.getElementById('app')!, bar = document.querySelector<HTMLElement>('.track')!;
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const shuffle = <T,>(a: T[]) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const fresh = () => ({
+    sets: shuffle(groups[Math.floor(Math.random() * groups.length)]),
+    picks: [] as (number | null)[],
+    rates: features.map((f) => f.levels.map(() => 5)),
+    points: features.map(() => 0),
+    age: null as number | null, own: '', uses: [] as string[], note: '',
+  });
+  let a = fresh(), at = 0, busy = false, moved = false;
+
+  type Screen = { html: () => string; next?: string; ready?: () => string; wire?: () => void };
+  const screens: Screen[] = [
+    { html: () => `<h1>What matters to you in a ${product}?</h1>
+        <p class="big">You'll choose between products, rate their features, and answer a few questions. It takes about three minutes.</p>
+        <p>There are no right or wrong answers.</p>
+        <p class="note">This is a demo of a conjoint survey, also called a discrete choice experiment. Your answers stay on this device and are never saved or sent.</p>`, next: 'Start' },
+    { html: () => `<h1>Six features to know</h1><p>These are the ways the products will differ.</p>
+        <dl class="feats">${features.map((f) => `<div><dt>${f.name}</dt><dd>${esc(f.about)}</dd></div>`).join('')}</dl>`, next: 'Show me the choices' },
+    ...[0, 1, 2, 3, 4].map((n): Screen => ({
+      html: () => `<h1 class="q">Which would you choose?</h1>
+        <div class="pair">${a.sets[n].map((o, k) => `<button type="button" class="card" data-pick="${k}" aria-pressed="${a.picks[n] === k}">
+          <span class="opt">Option ${'AB'[k]}</span>${o.map((v, i) => `<span class="row"><small>${features[i].name}</small><b>${esc(v)}</b></span>`).join('')}<span class="go">Choose</span></button>`).join('')}</div>
+        <button type="button" class="none" data-pick="2" aria-pressed="${a.picks[n] === 2}">I wouldn't choose either</button>`,
+      wire: () => app.querySelectorAll<HTMLElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+        if (busy) return; busy = true; a.picks[n] = Number(b.dataset.pick);
+        app.querySelectorAll('[data-pick]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        setTimeout(() => { busy = false; go(at + 1); }, 260);
+      })),
+    })),
+    { html: () => `<h1>Now, one feature at a time</h1><p class="big">You'll rate the versions of each feature from 0 to 10.</p>
+        <ul class="plain"><li>Give your <b>favorite a 10</b>.</li><li>Give your <b>least favorite a 0</b>.</li><li>Put any others in between.</li></ul>`, next: 'Next' },
+    ...features.map((f, n): Screen => ({
+      html: () => `<h1 class="q">${f.name}</h1><p>Favorite a 10, least favorite a 0.</p>
+        <div class="sliders">${f.levels.map((v, i) => `<div class="s"><label for="r${i}">${esc(v)}</label><output for="r${i}" id="o${i}">${a.rates[n][i]}</output>
+          <input type="range" id="r${i}" min="0" max="10" value="${a.rates[n][i]}"></div>`).join('')}</div>`,
+      next: 'Next',
+      ready: () => { const r = a.rates[n], hi = r.includes(10), lo = r.includes(0); return hi && lo ? '' : hi ? 'Now set your least favorite to 0.' : lo ? 'Now set your favorite to 10.' : 'Set your favorite to 10 and your least favorite to 0.'; },
+      wire: () => app.querySelectorAll<HTMLInputElement>('input[type=range]').forEach((s, i) => { fill(s); s.addEventListener('input', () => { a.rates[n][i] = Number(s.value); document.getElementById(`o${i}`)!.textContent = s.value; fill(s); check(); }); }),
+    })),
+    { html: () => `<h1 class="q">How important is each feature?</h1><p>Split 100 points. More points means it matters more to you.</p>
+        <p class="left" id="left" aria-live="polite"></p>
+        <div class="sliders">${features.map((f, i) => `<div class="s pts"><label for="w${i}">${f.name}</label><output for="w${i}" id="p${i}">${a.points[i]}</output>
+          <span class="ctl"><button type="button" data-d="-5" data-i="${i}" aria-label="Fewer points for ${f.name}">&minus;</button><input type="range" id="w${i}" min="0" max="100" step="5" value="${a.points[i]}"><button type="button" data-d="5" data-i="${i}" aria-label="More points for ${f.name}">+</button></span></div>`).join('')}</div>`,
+      next: 'Next',
+      ready: () => { const l = 100 - sum(a.points); return l ? `You have ${l} points left to give.` : ''; },
+      wire: () => {
+        const show = () => { const l = 100 - sum(a.points); document.getElementById('left')!.innerHTML = l ? `<b>${l}</b> points left` : '<b>All 100</b> points given'; features.forEach((_, i) => { const s = document.getElementById(`w${i}`) as HTMLInputElement; s.value = String(a.points[i]); fill(s); document.getElementById(`p${i}`)!.textContent = s.value; }); check(); };
+        const set = (i: number, v: number) => { const room = 100 - sum(a.points) + a.points[i]; a.points[i] = Math.max(0, Math.min(room, v)); show(); };
+        features.forEach((_, i) => document.getElementById(`w${i}`)!.addEventListener('input', (e) => set(i, Number((e.target as HTMLInputElement).value))));
+        app.querySelectorAll<HTMLElement>('[data-d]').forEach((b) => b.addEventListener('click', () => { const i = Number(b.dataset.i); set(i, a.points[i] + Number(b.dataset.d)); }));
+        show();
+      } },
+    { html: () => `<h1 class="q">A few final questions</h1><p>Skip anything you'd rather not answer.</p>
+        <div class="field"><div class="s"><label for="age">Your age</label><output for="age" id="ageo">${a.age ?? 'Not set'}</output><input type="range" id="age" min="18" max="100" value="${a.age ?? 45}"></div></div>
+        <fieldset><legend>Do you choose your own toothpaste?</legend><div class="chips">${['Yes', 'No'].map((v) => `<label><input type="radio" name="own" value="${v}" ${a.own === v ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div></fieldset>
+        <fieldset><legend>Which of these do you use?</legend><div class="chips">${habits.map((v) => `<label><input type="checkbox" value="${v}" ${a.uses.includes(v) ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div></fieldset>
+        <div class="field"><label for="note">Any comments on the survey?</label><textarea id="note" rows="3">${esc(a.note)}</textarea></div>`,
+      next: 'Finish',
+      wire: () => {
+        const g = document.getElementById('age') as HTMLInputElement; fill(g); g.addEventListener('input', () => { a.age = Number(g.value); document.getElementById('ageo')!.textContent = g.value; fill(g); });
+        app.querySelectorAll<HTMLInputElement>('[name=own]').forEach((r) => r.addEventListener('change', () => { a.own = r.value; }));
+        app.querySelectorAll<HTMLInputElement>('[type=checkbox]').forEach((c) => c.addEventListener('change', () => { a.uses = [...app.querySelectorAll<HTMLInputElement>('[type=checkbox]:checked')].map((x) => x.value); }));
+        document.getElementById('note')!.addEventListener('input', (e) => { a.note = (e.target as HTMLTextAreaElement).value; });
+      } },
+    { html: () => {
+        const order = features.map((f, i) => ({ f, i, w: a.points[i] })).sort((x, y) => y.w - x.w), top = Math.max(...a.points);
+        const worth = (o: string[]) => o.reduce((t, v, i) => t + a.points[i] * a.rates[i][features[i].levels.indexOf(v)], 0);
+        let hit = 0, n = 0;
+        a.sets.forEach((s, i) => { const p = a.picks[i]; if (p !== 0 && p !== 1) return; const d = worth(s[0]) - worth(s[1]); n++; if (d && (d > 0 ? 0 : 1) === p) hit++; });
+        return `<h1>Thank you!</h1><p class="big">A real study would end here. Since this is a demo, here's what your own answers say.</p>
+        <h2>What matters most to you</h2>
+        <ul class="bars">${order.map((o) => `<li><span>${o.f.name}</span><i style="--w:${top ? (o.w / top) * 100 : 0}%"></i><b>${o.w}</b></li>`).join('')}</ul>
+        <h2>Your ideal ${product}</h2>
+        <dl class="ideal">${features.map((f, i) => `<div><dt>${f.name}</dt><dd>${f.levels.filter((_, k) => a.rates[i][k] === 10).map(esc).join(' or ')}</dd></div>`).join('')}</dl>
+        ${n ? `<h2>Do your ratings match your choices?</h2><p>Your ratings and points predict <b>${hit} of your ${n}</b> ${n === 1 ? 'choice' : 'choices'}. A full study uses many people's choices to work out what each feature is worth.</p>` : ''}
+        <div class="end"><a class="main" href="mailto:${app.dataset.email}?subject=Conjoint%20study">Ask about running a study</a><button type="button" id="again">Take it again</button><a href="/conjoint/">Go to dryehu.com</a></div>`;
+      }, wire: () => document.getElementById('again')!.addEventListener('click', () => { a = fresh(); go(0); }) },
+  ];
+
+  const sum = (x: number[]) => x.reduce((s, v) => s + v, 0);
+  function fill(s: HTMLInputElement) { s.style.setProperty('--p', `${((Number(s.value) - Number(s.min)) / (Number(s.max) - Number(s.min))) * 100}%`); }
+  function check(tried = false) {
+    const m = document.getElementById('msg'), why = screens[at].ready?.() ?? '';
+    if (m && (tried || !why)) m.textContent = why;
+    document.getElementById('next')?.classList.toggle('wait', !!why);
+    return !why;
+  }
+  function draw() {
+    const s = screens[at];
+    app.innerHTML = `<div class="in">${s.html()}</div>${s.next ? `<div class="foot"><div class="in"><p id="msg" role="alert"></p><button type="button" id="next">${s.next}</button></div></div>` : ''}`;
+    const done = Math.round((at / (screens.length - 1)) * 100);
+    bar.setAttribute('aria-valuenow', String(done)); (bar.firstElementChild as HTMLElement).style.width = `${done}%`;
+    s.wire?.(); check();
+    document.getElementById('next')?.addEventListener('click', () => { if (check(true)) go(at + 1); });
+    window.scrollTo(0, 0);
+    if (moved) { const h = app.querySelector('h1')!; h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+  // The phone's back button goes to the previous screen instead of leaving the survey.
+  function go(n: number) { at = n; moved = true; history.pushState({ at }, ''); draw(); }
+  addEventListener('popstate', (e) => { at = Math.min(e.state?.at ?? 0, a.picks.length >= 5 ? screens.length - 1 : 2 + a.picks.length); busy = false; draw(); });
+  history.replaceState({ at: 0 }, ''); draw();
+</script>
+<style is:global>
+  :root { --ink: #12303d; --soft: #4c6470; --teal: #00677d; --deep: #004e5f; --mist: #e6f2f4; --line: #c5d6db; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #fff; color: var(--ink); font: 400 1.0625rem/1.5 'Figtree Variable', system-ui, sans-serif; }
+  .in { width: 100%; max-width: 40rem; margin-inline: auto; padding-inline: max(1rem, env(safe-area-inset-left)); }
+  header { position: sticky; top: 0; z-index: 2; background: #fff; }
+  header .in { display: flex; justify-content: space-between; gap: 1rem; padding-block: .6rem; font-size: .9375rem; font-weight: 650; }
+  .demo { font-weight: 450; color: var(--soft); }
+  .track { height: 5px; background: var(--mist); } .track i { display: block; height: 100%; background: var(--teal); transition: width .3s; }
+  main { flex: 1; display: flex; flex-direction: column; } main > .in { flex: 1; padding-block: clamp(1.1rem, 5vw, 2.6rem) 1.5rem; }
+  h1 { margin: 0 0 .6rem; font-size: clamp(1.85rem, 8.5vw, 2.9rem); line-height: 1.08; font-weight: 750; letter-spacing: -.02em; text-wrap: balance; outline: 0; }
+  h1.q { font-size: clamp(1.45rem, 6.4vw, 2.1rem); line-height: 1.15; }
+  h2 { margin: 2.2rem 0 .8rem; font-size: 1.3rem; line-height: 1.2; font-weight: 700; }
+  p { margin: 0 0 1rem; } .big { font-size: 1.2rem; line-height: 1.45; }
+  .note { margin-top: 1.6rem; padding: .9rem 1rem; background: var(--mist); border-radius: .6rem; }
+  button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; } h1:focus-visible { outline: 0; }
+
+  .foot { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding-block: .7rem max(.7rem, env(safe-area-inset-bottom)); }
+  .foot p { margin: 0 0 .5rem; font-weight: 600; color: #a3260f; } .foot p:empty { display: none; }
+  #next, .end .main { display: block; width: 100%; min-height: 3.25rem; border: 0; border-radius: .7rem; background: var(--teal); color: #fff; font-size: 1.125rem; font-weight: 700; }
+  #next:hover, .end .main:hover { background: var(--deep); } #next.wait { background: #5c7680; }
+
+  .feats { margin: 0; } .feats div { padding: .9rem 0; border-top: 1px solid var(--line); } .feats dt { font-weight: 700; } .feats dd { margin: .15rem 0 0; color: var(--soft); }
+  .plain { margin: 0; padding-left: 1.2rem; font-size: 1.15rem; } .plain li + li { margin-top: .5rem; }
+
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); gap: 0 .6rem; }
+  .card { grid-row: span 8; display: grid; grid-template-rows: subgrid; row-gap: 0; padding: 0; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: .8rem; overflow: hidden; }
+  .card > span { padding: .42rem .7rem; } .opt { font-weight: 700; padding-top: .6rem !important; }
+  .row { border-top: 1px solid var(--mist); } .row small { display: block; font-size: .8125rem; line-height: 1.25; color: var(--soft); } .row b { display: block; font-weight: 600; line-height: 1.22; font-size: 1rem; }
+  .go { margin: .35rem .55rem .6rem; min-height: 2.9rem; display: grid; place-items: center; border-radius: .55rem; background: var(--teal); color: #fff; font-weight: 700; }
+  .none { display: block; width: 100%; min-height: 3rem; margin-top: .7rem; background: none; border: 2px solid var(--line); border-radius: .7rem; font-weight: 650; }
+  @media (hover: hover) { .card:hover, .none:hover { border-color: var(--teal); } .card:hover .go { background: var(--deep); } }
+  .card[aria-pressed=true], .none[aria-pressed=true] { border-color: var(--teal); background: var(--mist); } .card[aria-pressed=true] .row { border-color: var(--line); }
+
+  .s { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .1rem 1rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+  .s label { font-weight: 650; line-height: 1.25; } .s output { min-width: 2.6rem; text-align: right; font-size: 1.35rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .s > input, .ctl { grid-column: 1 / -1; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; touch-action: pan-y; }
+  input[type=range]::-webkit-slider-runnable-track { height: .55rem; border-radius: 1rem; background: linear-gradient(90deg, var(--teal) var(--p, 50%), #d5e3e6 0); }
+  input[type=range]::-moz-range-track { height: .55rem; border-radius: 1rem; background: linear-gradient(90deg, var(--teal) var(--p, 50%), #d5e3e6 0); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.9rem; height: 1.9rem; margin-top: -.68rem; border-radius: 50%; background: #fff; border: 3px solid var(--teal); }
+  input[type=range]::-moz-range-thumb { width: 1.55rem; height: 1.55rem; border-radius: 50%; background: #fff; border: 3px solid var(--teal); }
+  .ctl { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; align-items: center; gap: .7rem; } .ctl button { height: 2.75rem; padding: 0; border: 2px solid var(--line); border-radius: .55rem; background: #fff; font-size: 1.5rem; line-height: 1; font-weight: 600; }
+  .pts { padding: .55rem 0; }
+  .left { position: sticky; top: 2.9rem; z-index: 1; margin: 0 0 .6rem; padding: .6rem .9rem; background: var(--mist); border-radius: .6rem; box-shadow: 0 0 0 .45rem #fff; } .left b { font-size: 1.25rem; }
+
+  fieldset, .field { margin: 0; padding: 1rem 0; border: 0; border-top: 1px solid var(--line); } .field .s { border: 0; padding: 0; }
+  legend, .field > label { display: block; float: left; width: 100%; padding: 0; margin-bottom: .7rem; font-weight: 650; }
+  .chips { clear: both; display: flex; flex-wrap: wrap; gap: .6rem; } .chips label { position: relative; flex: 1 1 6.5rem; }
+  .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .chips span { display: grid; place-items: center; min-height: 3rem; padding: .3rem .6rem; border: 2px solid var(--line); border-radius: .6rem; font-weight: 600; }
+  .chips input:checked + span { background: var(--teal); border-color: var(--teal); color: #fff; } .chips input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+  textarea { clear: both; display: block; width: 100%; font: inherit; color: inherit; padding: .7rem; border: 2px solid var(--line); border-radius: .6rem; }
+
+  .bars { list-style: none; margin: 0; padding: 0; } .bars li { display: grid; grid-template-columns: 8.2rem 1fr 2.2rem; align-items: center; gap: .6rem; padding: .3rem 0; }
+  .bars i { height: 1.1rem; background: linear-gradient(90deg, var(--teal) var(--w), var(--mist) 0); border-radius: .2rem; } .bars b { text-align: right; font-variant-numeric: tabular-nums; }
+  .ideal { margin: 0; } .ideal div { display: grid; grid-template-columns: 8.2rem 1fr; gap: .6rem; padding: .5rem 0; border-top: 1px solid var(--line); } .ideal dt { color: var(--soft); } .ideal dd { margin: 0; font-weight: 650; }
+  .end { display: grid; gap: .7rem; margin-top: 2.2rem; } .end > * { display: grid !important; place-items: center; min-height: 3.1rem; border-radius: .7rem; text-decoration: none; font-weight: 650; } .end button, .end a:not(.main) { background: none; border: 2px solid var(--line); color: inherit; }
+  @media (max-width: 21.5rem) { .demo { font-size: .875rem; } .card > span { padding-inline: .55rem; } .row b { font-size: .95rem; } .bars li, .ideal div { grid-template-columns: 7.2rem 1fr 2rem; } .ideal div { grid-template-columns: 7.2rem 1fr; } }
+  @media (min-width: 40rem) { .row b { font-size: 1.0625rem; } .card > span { padding-inline: 1.1rem; } .go { margin-inline: 1rem; margin-bottom: 1rem; } .pair { column-gap: 1rem; } }
+  @media (max-height: 40rem) and (max-width: 30rem) { main > .in { padding-block: .7rem .8rem; } h1.q { margin-bottom: .45rem; } .card > span { padding-block: .24rem; } .opt { padding-top: .4rem !important; } .go { min-height: 2.75rem; margin: .2rem .45rem .45rem; } .none { margin-top: .5rem; min-height: 2.75rem; } .note { margin-top: 1rem; } }
+  @media (prefers-reduced-motion: reduce) { .track i { transition: none; } }
+</style>
