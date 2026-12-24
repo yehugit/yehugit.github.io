@@ -2,6 +2,7 @@
 export const site = {
   url: 'https://dryehu.com',
   draft: false,
+  analytics: 'G-RCXLR1DYJY', // Google Analytics measurement ID; leave empty to turn tracking off
   name: 'Ye Hu',
   description: 'Ye Hu is Professor of Marketing at the C. T. Bauer College of Business, University of Houston. Research, teaching, books, and free marketing videos.',
 };
