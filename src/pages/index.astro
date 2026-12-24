@@ -4,7 +4,8 @@ import { papers } from '../data/papers.js';
 import { links, playlists, site, email } from '../data/site.js';
 import { curl } from '../data/papers.js';
 const shown = papers.filter((p) => p.poster === p.slug);
-const picks = ['auction-bidding-experience', 'reference-prices-gift-giving', 'experienced-gamblers-slot-machines', 'product-variety-collocation'].map((s) => papers.find((p) => p.slug === s));
+// Featured on the home page. To change them, swap the short names below.
+const picks = ['black-representation-hollywood', 'diversity-matters-film-critics', 'responses-to-rival-exit', 'decomposing-advertising'].map((s) => papers.find((p) => p.slug === s));
 const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Ye Hu', jobTitle: 'Professor of Marketing', email, url: site.url, worksFor: { '@type': 'CollegeOrUniversity', name: 'University of Houston' }, sameAs: Object.values(links) };
 ---
 <Base>
