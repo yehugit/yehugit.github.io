@@ -34,17 +34,37 @@ import { email } from '../../data/site.js';
     points: features.map(() => 0),
     age: null as number | null, own: '', uses: [] as string[], note: '',
   });
-  let a = fresh(), at = 0, busy = false, moved = false;
+  let a = fresh(), at = 0, busy = false, moved = false, reached = 0;
 
-  type Screen = { html: () => string; next?: string; ready?: () => string; wire?: () => void };
-  const screens: Screen[] = [
+  // The two parts of the survey. Visitors switch them on or off on the first screen.
+  const parts = {
+    cbc: { on: true, name: 'Choice-Based Conjoint', alias: '(Discrete Choice Experiments, or DCE)', about: 'Pick between two products, five times.', minutes: 1 },
+    se: { on: false, name: 'Self-Explicated', alias: '', about: 'Rate each feature, then split 100 points.', minutes: 2 },
+  };
+  type Part = keyof typeof parts;
+  const intro = () => {
+    const { cbc, se } = parts, doing = [cbc.on && 'choose between products', se.on && (cbc.on ? 'rate their features' : 'rate product features')].filter(Boolean).join(', ');
+    if (!doing) return 'Turn on at least one part to begin.';
+    const m = 1 + (cbc.on ? cbc.minutes : 0) + (se.on ? se.minutes : 0);
+    return `You'll ${doing}${cbc.on && se.on ? ',' : ''} and answer a few questions. It takes about ${['', '', 'two', 'three', 'four'][m]} minutes.`;
+  };
+
+  type Screen = { part?: Part; html: () => string; next?: string | (() => string); ready?: () => string; wire?: () => void };
+  const all: Screen[] = [
     { html: () => `<h1>What matters to you in a ${product}?</h1>
-        <p class="big">You'll choose between products, rate their features, and answer a few questions. It takes about three minutes.</p>
-        <p>There are no right or wrong answers.</p>
-        <p class="note">This is a demo of a conjoint survey, also called a discrete choice experiment. Your answers stay on this device and are never saved or sent.</p>`, next: 'Start' },
+        <p class="big" id="intro" aria-live="polite">${intro()}</p>
+        <fieldset class="parts"><legend>Parts to include</legend>${(Object.keys(parts) as Part[]).map((k) => `<label><span><b>${parts[k].name}${parts[k].alias ? ` <i>${parts[k].alias}</i>` : ''}</b><small>${parts[k].about}</small></span><input type="checkbox" role="switch" data-part="${k}" ${parts[k].on ? 'checked' : ''}></label>`).join('')}</fieldset>
+        <p class="note">This is a demo. Your answers stay on this device and are never saved or sent.</p>`,
+      next: 'Start',
+      ready: () => (parts.cbc.on || parts.se.on ? '' : 'Turn on at least one part.'),
+      wire: () => app.querySelectorAll<HTMLInputElement>('[data-part]').forEach((c) => c.addEventListener('change', () => {
+        parts[c.dataset.part as Part].on = c.checked; reached = 0;
+        document.getElementById('intro')!.textContent = intro(); check();
+      })) },
     { html: () => `<h1>Six features to know</h1><p>These are the ways the products will differ.</p>
-        <dl class="feats">${features.map((f) => `<div><dt>${f.name}</dt><dd>${esc(f.about)}</dd></div>`).join('')}</dl>`, next: 'Show me the choices' },
+        <dl class="feats">${features.map((f) => `<div><dt>${f.name}</dt><dd>${esc(f.about)}</dd></div>`).join('')}</dl>`, next: () => (parts.cbc.on ? 'Show me the choices' : 'Next') },
     ...[0, 1, 2, 3, 4].map((n): Screen => ({
+      part: 'cbc',
       html: () => `<h1 class="q">Which would you choose?</h1>
         <div class="pair">${a.sets[n].map((o, k) => `<button type="button" class="card" data-pick="${k}" aria-pressed="${a.picks[n] === k}">
           <span class="opt">Option ${'AB'[k]}</span>${o.map((v, i) => `<span class="row"><small>${features[i].name}</small><b>${esc(v)}</b></span>`).join('')}<span class="go">Choose</span></button>`).join('')}</div>
@@ -55,9 +75,10 @@ import { email } from '../../data/site.js';
         setTimeout(() => { busy = false; go(at + 1); }, 260);
       })),
     })),
-    { html: () => `<h1>Now, one feature at a time</h1><p class="big">You'll rate the versions of each feature from 0 to 10.</p>
+    { part: 'se', html: () => `<h1>${parts.cbc.on ? 'Now, one' : 'One'} feature at a time</h1><p class="big">You'll rate the versions of each feature from 0 to 10.</p>
         <ul class="plain"><li>Give your <b>favorite a 10</b>.</li><li>Give your <b>least favorite a 0</b>.</li><li>Put any others in between.</li></ul>`, next: 'Next' },
     ...features.map((f, n): Screen => ({
+      part: 'se',
       html: () => `<h1 class="q">${f.name}</h1><p>Favorite a 10, least favorite a 0.</p>
         <div class="sliders">${f.levels.map((v, i) => `<div class="s"><label for="r${i}">${esc(v)}</label><output for="r${i}" id="o${i}">${a.rates[n][i]}</output>
           <input type="range" id="r${i}" min="0" max="10" value="${a.rates[n][i]}"></div>`).join('')}</div>`,
@@ -65,7 +86,7 @@ import { email } from '../../data/site.js';
       ready: () => { const r = a.rates[n], hi = r.includes(10), lo = r.includes(0); return hi && lo ? '' : hi ? 'Now set your least favorite to 0.' : lo ? 'Now set your favorite to 10.' : 'Set your favorite to 10 and your least favorite to 0.'; },
       wire: () => app.querySelectorAll<HTMLInputElement>('input[type=range]').forEach((s, i) => { fill(s); s.addEventListener('input', () => { a.rates[n][i] = Number(s.value); document.getElementById(`o${i}`)!.textContent = s.value; fill(s); check(); }); }),
     })),
-    { html: () => `<h1 class="q">How important is each feature?</h1><p>Split 100 points. More points means it matters more to you.</p>
+    { part: 'se', html: () => `<h1 class="q">How important is each feature?</h1><p>Split 100 points. More points means it matters more to you.</p>
         <p class="left" id="left" aria-live="polite"></p>
         <div class="sliders">${features.map((f, i) => `<div class="s pts"><label for="w${i}">${f.name}</label><output for="w${i}" id="p${i}">${a.points[i]}</output>
           <span class="ctl"><button type="button" data-d="-5" data-i="${i}" aria-label="Fewer points for ${f.name}">&minus;</button><input type="range" id="w${i}" min="0" max="100" step="5" value="${a.points[i]}"><button type="button" data-d="5" data-i="${i}" aria-label="More points for ${f.name}">+</button></span></div>`).join('')}</div>`,
@@ -96,14 +117,33 @@ import { email } from '../../data/site.js';
         let hit = 0, n = 0;
         a.sets.forEach((s, i) => { const p = a.picks[i]; if (p !== 0 && p !== 1) return; const d = worth(s[0]) - worth(s[1]); n++; if (d && (d > 0 ? 0 : 1) === p) hit++; });
         return `<h1>Thank you!</h1><p class="big">A real study would end here. Since this is a demo, here's what your own answers say.</p>
-        <h2>What matters most to you</h2>
+        ${parts.cbc.on ? leanings() : ''}
+        ${parts.se.on ? `<h2>What matters most to you</h2>
         <ul class="bars">${order.map((o) => `<li><span>${o.f.name}</span><i style="--w:${top ? (o.w / top) * 100 : 0}%"></i><b>${o.w}</b></li>`).join('')}</ul>
         <h2>Your ideal ${product}</h2>
-        <dl class="ideal">${features.map((f, i) => `<div><dt>${f.name}</dt><dd>${f.levels.filter((_, k) => a.rates[i][k] === 10).map(esc).join(' or ')}</dd></div>`).join('')}</dl>
-        ${n ? `<h2>Do your ratings match your choices?</h2><p>Your ratings and points predict <b>${hit} of your ${n}</b> ${n === 1 ? 'choice' : 'choices'}. A full study uses many people's choices to work out what each feature is worth.</p>` : ''}
+        <dl class="ideal">${features.map((f, i) => `<div><dt>${f.name}</dt><dd>${f.levels.filter((_, k) => a.rates[i][k] === 10).map(esc).join(' or ')}</dd></div>`).join('')}</dl>` : ''}
+        ${parts.cbc.on && parts.se.on && n ? `<h2>Do your ratings match your choices?</h2><p>Your ratings and points predict <b>${hit} of your ${n}</b> ${n === 1 ? 'choice' : 'choices'}.</p>` : ''}
+        <p class="note">One person's answers only hint at the pattern. A full study uses many people's answers to work out what each feature is worth.</p>
         <div class="end"><a class="main" href="mailto:${app.dataset.email}?subject=Conjoint%20study">Ask about running a study</a><button type="button" id="again">Take it again</button><a href="/conjoint/">Go to dryehu.com</a></div>`;
-      }, wire: () => document.getElementById('again')!.addEventListener('click', () => { a = fresh(); go(0); }) },
+      }, wire: () => document.getElementById('again')!.addEventListener('click', () => { a = fresh(); reached = 0; go(0); }) },
   ];
+  let screens = all;
+  const pickParts = () => { screens = all.filter((s) => !s.part || parts[s.part].on); };
+
+  // Plain counts of what was picked when the two options differed on a feature.
+  function leanings() {
+    const kept = a.sets.flatMap((s, i) => { const p = a.picks[i]; return p === 0 || p === 1 ? [{ got: s[p], other: s[1 - p] }] : []; });
+    if (!kept.length) return `<h2>What your choices show</h2><p>You passed on every pair, so there are no picks to describe.</p>`;
+    const rows = features.map((f, i) => {
+      const diff = kept.filter((k) => k.got[i] !== k.other[i]), n = diff.length;
+      if (!n) return [f.name, 'Never differed'];
+      if (f.name === 'Price') { const c = diff.filter((k) => Number(k.got[i].slice(1)) < Number(k.other[i].slice(1))).length; return [f.name, c * 2 === n ? 'No clear lean' : c * 2 > n ? `Cheaper one, ${c}\u00a0of\u00a0${n}` : `Pricier one, ${n - c}\u00a0of\u00a0${n}`]; }
+      const count = f.levels.map((v) => ({ v, c: diff.filter((k) => k.got[i] === v).length })).sort((x, y) => y.c - x.c);
+      return [f.name, count[0].c === count[1].c ? 'No clear lean' : `${count[0].v}, ${count[0].c}\u00a0of\u00a0${n}`];
+    });
+    return `<h2>What your choices show</h2><p>When the two products differed on a feature, this is what you picked most.</p>
+      <dl class="ideal">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  }
 
   const sum = (x: number[]) => x.reduce((s, v) => s + v, 0);
   function fill(s: HTMLInputElement) { s.style.setProperty('--p', `${((Number(s.value) - Number(s.min)) / (Number(s.max) - Number(s.min))) * 100}%`); }
@@ -114,19 +154,19 @@ import { email } from '../../data/site.js';
     return !why;
   }
   function draw() {
-    const s = screens[at];
-    app.innerHTML = `<div class="in">${s.html()}</div>${s.next ? `<div class="foot"><div class="in"><p id="msg" role="alert"></p><button type="button" id="next">${s.next}</button></div></div>` : ''}`;
+    const s = screens[at], next = typeof s.next === 'function' ? s.next() : s.next;
+    app.innerHTML = `<div class="in">${s.html()}</div>${next ? `<div class="foot"><div class="in"><p id="msg" role="alert"></p><button type="button" id="next">${next}</button></div></div>` : ''}`;
     const done = Math.round((at / (screens.length - 1)) * 100);
     bar.setAttribute('aria-valuenow', String(done)); (bar.firstElementChild as HTMLElement).style.width = `${done}%`;
     s.wire?.(); check();
-    document.getElementById('next')?.addEventListener('click', () => { if (check(true)) go(at + 1); });
+    document.getElementById('next')?.addEventListener('click', () => { if (!check(true)) return; if (at === 0) pickParts(); go(at + 1); });
     window.scrollTo(0, 0);
     if (moved) { const h = app.querySelector('h1')!; h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
   // The phone's back button goes to the previous screen instead of leaving the survey.
-  function go(n: number) { at = n; moved = true; history.pushState({ at }, ''); draw(); }
-  addEventListener('popstate', (e) => { at = Math.min(e.state?.at ?? 0, a.picks.length >= 5 ? screens.length - 1 : 2 + a.picks.length); busy = false; draw(); });
-  history.replaceState({ at: 0 }, ''); draw();
+  function go(n: number) { at = n; reached = Math.max(reached, n); moved = true; history.pushState({ at }, ''); draw(); }
+  addEventListener('popstate', (e) => { at = Math.min(e.state?.at ?? 0, reached); busy = false; draw(); });
+  history.replaceState({ at: 0 }, ''); pickParts(); draw();
 </script>
 <style is:global>
   :root { --ink: #12303d; --soft: #4c6470; --teal: #00677d; --deep: #004e5f; --mist: #e6f2f4; --line: #c5d6db; }
@@ -152,6 +192,15 @@ import { email } from '../../data/site.js';
   .foot p { margin: 0 0 .5rem; font-weight: 600; color: #a3260f; } .foot p:empty { display: none; }
   #next, .end .main { display: block; width: 100%; min-height: 3.25rem; border: 0; border-radius: .7rem; background: var(--teal); color: #fff; font-size: 1.125rem; font-weight: 700; }
   #next:hover, .end .main:hover { background: var(--deep); } #next.wait { background: #5c7680; }
+
+  .parts { margin-top: 1.3rem; padding: 0; border: 0; } .parts legend { font-size: 1.0625rem; margin-bottom: .5rem; }
+  .parts label { clear: both; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; padding: .75rem .9rem; border: 2px solid var(--line); border-radius: .7rem; cursor: pointer; } .parts label + label { margin-top: .55rem; }
+  .parts label:has(:checked) { border-color: var(--teal); background: var(--mist); }
+  .parts b i { font-style: normal; font-weight: 500; } .parts label { -webkit-tap-highlight-color: transparent; }
+  .parts b, .parts small { display: block; line-height: 1.3; } .parts small { font-size: .9375rem; color: var(--soft); }
+  .parts input { -webkit-appearance: none; appearance: none; width: 3.1rem; height: 1.85rem; margin: 0; border-radius: 1rem; background: #7b929b; position: relative; cursor: pointer; transition: background .15s; }
+  .parts input::after { content: ''; position: absolute; top: .2rem; left: .2rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .parts input:checked { background: var(--teal); } .parts input:checked::after { transform: translateX(1.25rem); }
 
   .feats { margin: 0; } .feats div { padding: .9rem 0; border-top: 1px solid var(--line); } .feats dt { font-weight: 700; } .feats dd { margin: .15rem 0 0; color: var(--soft); }
   .plain { margin: 0; padding-left: 1.2rem; font-size: 1.15rem; } .plain li + li { margin-top: .5rem; }
