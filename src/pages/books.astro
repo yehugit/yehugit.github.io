@@ -1,19 +1,26 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { textbook, vibeBook } from '../data/site.js';
+import excelCover from '../assets/cover-excel.jpg';
+import vibeCover from '../assets/cover-vibe-coding.jpg';
+const cover = { widths: [320, 480, 720, 960], sizes: '(max-width: 48rem) 13rem, 24rem', quality: 85 };
 ---
 <Base title="Books" description="Marketing analytics books by Ye Hu, with free companion workbooks, data, and code.">
   <div class="wrap">
     <div class="open"><h1>Books</h1><p>Two ways into marketing analytics: build it yourself in Excel, or direct an AI assistant and learn to judge its answers.</p></div>
     <section>
-      <h2>Marketing Analytics in Excel</h2>
-      <div><p>Learn marketing analytics by doing it: advertising returns, customer lifetime value, pricing, sales force allocation, experiments, regression, and conjoint analysis, each worked in a spreadsheet.</p>
+      <a class="cover" href={textbook}><Image src={excelCover} alt="Cover of Marketing Analytics in Excel by Ye Hu" loading="eager" {...cover} /></a>
+      <div><h2>Marketing Analytics in Excel</h2>
+        <p class="sub">Solving Marketing Problems with Data and an AI Assistant</p>
+        <p>Learn marketing analytics by doing it: advertising returns, customer lifetime value, pricing, sales force allocation, experiments, regression, and conjoint analysis, each worked in a spreadsheet.</p>
         <p class="soft">ISBN 979-8167152199</p>
         <div class="btns"><a class="btn" href={textbook}>Find it on Amazon</a><a class="btn quiet" href="/marketing-analytics-workbooks/">Get the workbooks</a></div></div>
     </section>
     <section>
-      <h2>Marketing Analytics with Vibe Coding</h2>
-      <div><p class="sub">Getting the Right Answer from AI in Python</p>
+      <a class="cover" href={vibeBook}><Image src={vibeCover} alt="Cover of Marketing Analytics with Vibe Coding by Ye Hu" {...cover} /></a>
+      <div><h2>Marketing Analytics with Vibe Coding</h2>
+        <p class="sub">Getting the Right Answer from AI in Python</p>
         <p>An AI assistant writes the code. The book teaches what to ask for, how to check the result, and how to spot a wrong answer that looks right. The companion site has the exercises, data, and scripts for each chapter.</p>
         <p class="soft">ISBN 979-8149087815</p>
         <div class="btns"><a class="btn" href={vibeBook}>Find it on Amazon</a><a class="btn quiet" href="/marketing-analytics-vibe-coding/">Open the companion site</a></div></div>
@@ -21,8 +28,10 @@ import { textbook, vibeBook } from '../data/site.js';
   </div>
 </Base>
 <style>
-  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem clamp(2rem, 6vw, 6rem); border-top: 3px solid var(--ink); padding-block: 1.8rem clamp(3rem, 6vw, 5rem); }
-  section h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
-  .sub { font-size: 1.3rem; font-weight: 600; }
-  @media (max-width: 48rem) { section { grid-template-columns: minmax(0, 1fr); } }
+  section { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 1.6rem clamp(2rem, 6vw, 6rem); align-items: start; border-top: 3px solid var(--ink); padding-block: clamp(1.8rem, 3vw, 2.6rem) clamp(3rem, 6vw, 5rem); }
+  section h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); margin-bottom: 1rem; }
+  .cover { display: block; border: 1px solid var(--line); }
+  .cover img { width: 100%; }
+  .sub { font-size: 1.3rem; font-weight: 600; line-height: 1.35; }
+  @media (max-width: 48rem) { section { grid-template-columns: minmax(0, 1fr); } .cover { width: 13rem; } }
 </style>
