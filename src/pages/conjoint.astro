@@ -2,9 +2,10 @@
 import Base from '../layouts/Base.astro';
 import { email } from '../data/site.js';
 import { papers, curl } from '../data/papers.js';
+import { videos } from '../data/conjoint-videos.js';
 const mine = ['vaccine-framing', 'learning-based-conjoint', 'behavioral-regularities-conjoint'].map((s) => papers.find((p) => p.slug === s));
 ---
-<Base title="Conjoint analysis" description="Conjoint analysis (discrete choice experiments) research and consulting by Ye Hu, with a mobile-friendly interface to try.">
+<Base title="Conjoint analysis" description="Conjoint analysis (discrete choice experiments) research, videos, and consulting by Ye Hu, with a mobile-friendly interface to try.">
   <div class="wrap">
     <div class="open"><h1>Conjoint analysis</h1><p>Show people realistic choices, watch what they pick, and work out what each feature is worth to them.</p></div>
     <div class="two">
@@ -15,10 +16,15 @@ const mine = ['vaccine-framing', 'learning-based-conjoint', 'behavioral-regulari
       </div>
       <div><h2>My papers that use it</h2><ul>{mine.map((p) => <li><a href={`/research/${p.slug}/`}>{curl(p.title)}</a><span class="soft">{p.journal}, {p.year}</span></li>)}</ul></div>
     </div>
+    <div class="two videos">
+      <div><h2>Videos</h2><p>Free lessons from my YouTube channel, on running a conjoint study and reading the results.</p></div>
+      <ul>{videos.filter((v) => v.live).map((v) => <li><a href={`https://youtu.be/${v.id}`}>{v.title}</a>{v.length && <span class="soft">{v.length}</span>}</li>)}</ul>
+    </div>
   </div>
 </Base>
 <style>
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); border-top: 3px solid var(--ink); padding-top: 1.8rem; }
+  .videos { row-gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
   h2 { font-size: 1.7rem; margin-bottom: 1rem; }
   li { margin-bottom: 1.2rem; } li a { font-weight: 600; } li span { display: block; }
   @media (max-width: 48rem) { .two { grid-template-columns: minmax(0, 1fr); } }
