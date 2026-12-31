@@ -16,30 +16,33 @@ h1,h2{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;line-he
 button{font:800 17px/1.15 Archivo,"Helvetica Neue",Arial,sans-serif;border:0;border-radius:10px;min-height:48px;padding:10px 16px;cursor:pointer;background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #b37f0c}
 button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #b37f0c}button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
-.w{max-width:1160px;margin:auto;padding:18px clamp(12px,3vw,32px) 40px}
+.w{max-width:1240px;margin:auto;padding:18px clamp(12px,3vw,32px) 40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main class="w">
 
 <style>
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:end;margin-bottom:16px}
-h1{font-size:clamp(38px,6.6vw,74px)}header p{font-size:clamp(16px,1.9vw,20px);max-width:44em;grid-column:1/-1}
+h1{font-size:clamp(38px,6.6vw,74px)}header p{font-size:clamp(16px,1.9vw,20px);max-width:54em;grid-column:1/-1}
 header a{color:var(--cream);font-weight:600;text-underline-offset:4px;padding:10px 0}#nav{align-self:start;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 18px}#snd{background:none;color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream);min-height:44px;font-weight:600;font-size:16px}#snd:active{transform:none}#snd[aria-pressed=false]{opacity:.7}@media(max-width:560px){header{grid-template-columns:minmax(0,1fr)!important}#nav{order:-1;justify-content:space-between}}
-#pays{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;grid-column:1/-1;font-weight:600}#pays span{display:flex;align-items:center;gap:6px}#pays svg{width:26px;height:26px}
+#pays{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;grid-column:1/-1;font-weight:600}#pays span{display:flex;align-items:center;gap:6px}#pays svg{width:28px;height:28px}#pays span svg+svg{margin-left:-4px}
+#tab{grid-column:1/-1}#tab summary{cursor:pointer;font-weight:600;padding:8px 0;width:max-content;text-decoration:underline;text-underline-offset:4px}#tab div{overflow-x:auto}#tab table{border-collapse:collapse;font-variant-numeric:tabular-nums}#tab td,#tab th{padding:3px 18px 3px 0;text-align:right;font-weight:600}#tab td:first-child{padding-right:10px}#tab svg{width:26px;height:26px;display:block}#tab p{font-size:16px;margin-top:8px}
 </style>
 <header><h1>Can you tell?</h1><div id="nav"><button id="snd" aria-pressed="true">Sound on</button><a href="/games/">More games</a></div>
-<p>Two slot machines with the same prizes, at $1 a spin. One of them pays back more than the other. Play both for as long as you like, then say which.</p><div id="pays" aria-label="Prizes for three in a row"></div></header>
+<p>Two slot machines with the same prizes. A spin costs $1, which is 4¢ on each of 25 lines. One machine pays back more than the other. Play both for as long as you like, then say which.</p><div id="pays"></div><details id="tab"><summary>All prizes</summary><div></div></details></header>
 
 <style>
-#floor{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,300px);gap:clamp(10px,2vw,24px);align-items:stretch}
+#floor{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr) minmax(0,350px);gap:clamp(10px,2vw,24px);align-items:stretch}
 .m{--c:var(--l);background:var(--c);border-radius:46% 46% 18px 18px/22% 22% 14px 14px;padding:14px clamp(8px,1.3vw,18px) 16px;display:flex;flex-direction:column;gap:10px;text-align:center;box-shadow:inset 0 0 0 5px var(--gold),inset -18px 0 0 5px rgb(0 0 0/.13),0 12px 0 var(--deep)}
 .m.b{--c:var(--r)}
 .m h2{font-size:clamp(24px,3vw,34px);padding-top:10px}
 .win{min-height:2.3em;font-weight:800;font-size:clamp(15px,1.7vw,20px);background:var(--ink);color:var(--gold);border-radius:8px;display:grid;place-items:center;line-height:1.15;padding:4px 6px}
 .win.hit{background:var(--gold);color:var(--ink)}.win.big{animation:fl .22s 9 alternate}@keyframes fl{to{background:#fff}}
-.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:var(--ink);padding:7px;border-radius:12px;position:relative}
-.reels::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1px;background:var(--c);opacity:.35;pointer-events:none}
-.reel{aspect-ratio:3/4;overflow:hidden;background:linear-gradient(#cdbf9f,#fff8e6 28%,#fff8e6 72%,#cdbf9f);border-radius:6px;position:relative}
-.strip{position:absolute;inset:0;height:100%}.strip svg{display:block;width:100%;height:100%;padding:9%}
+.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--ink);padding:6px;border-radius:12px;position:relative}
+.reel{aspect-ratio:1/3;overflow:hidden;background:linear-gradient(#cdbf9f,#fff8e6 22%,#fff8e6 78%,#cdbf9f);border-radius:5px;position:relative}
+.strip{position:absolute;inset:0;height:100%}.strip svg{display:block;width:100%;height:33.3333%;padding:7%;transition:opacity .15s}.won .strip svg{opacity:.32}.won .strip svg.on{opacity:1}
+.lines{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);pointer-events:none;overflow:visible}.lines polyline{fill:none;stroke:var(--c);stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.55}
+.bonus{position:absolute;inset:0;border-radius:12px;background:rgb(34 24 15/.9);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;padding:4px}.bonus b{flex:0 0 100%;color:var(--gold);font:400 clamp(15px,2vw,26px)/1 "Alfa Slab One",Rockwell,serif}
+.bonus i{width:30%;aspect-ratio:1.75;border-radius:50%;background:#7c5a12;box-shadow:inset 0 0 0 3px #a87b1d;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:clamp(11px,1.35vw,17px);color:transparent;font-variant-numeric:tabular-nums}.bonus i.up{background:var(--gold);box-shadow:inset 0 0 0 3px #fff0a0;color:var(--ink)}
 .m dl{margin:0;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:1px 8px;background:rgb(0 0 0/.22);border-radius:10px;padding:8px 12px;font-size:15px}.m dt,.m dd{margin:0}.m dt{text-align:left}.m dd{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
 .net{font-size:clamp(25px,3.3vw,38px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}.net small{display:block;font-size:15px;font-weight:600}
 .btn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
@@ -48,7 +51,7 @@ header a{color:var(--cream);font-weight:600;text-underline-offset:4px;padding:10
 #ch text{font:600 13px Archivo,Arial,sans-serif;fill:#6b5d4c}#ch .e{font-weight:800;font-size:15px}
 #both{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:860px){#floor{grid-template-columns:1fr 1fr;row-gap:24px}#mid{grid-column:1/-1;grid-row:2}#ch{min-height:270px}.m{border-radius:26px 26px 14px 14px}}
-@media(max-width:480px){.m{padding:8px 9px 12px;gap:8px}.m dl{font-size:14px;padding:6px 8px}.btn button{padding:8px 4px;font-size:15px}.reels{padding:5px;gap:4px}}
+@media(max-width:480px){.net{font-size:21px}.m{padding:8px 9px 12px;gap:8px}.m dl{font-size:14px;padding:6px 8px}.btn button{padding:8px 4px;font-size:15px}.reels{padding:5px;gap:4px}}
 </style>
 <div id="floor">
 <section class="m a" aria-label="Left machine"><h2>Left</h2><div class="win" id="w0">Ready</div><div class="reels" id="r0"></div><p class="net" id="n0"></p><dl><dt>Spins</dt><dd id="s0"></dd><dt>Back per $1</dt><dd id="p0"></dd></dl><div class="btn"><button id="one0">Spin</button><button id="ten0">10 spins</button></div></section>
@@ -61,7 +64,7 @@ header a{color:var(--cream);font-weight:600;text-underline-offset:4px;padding:10
 #ask h2{font-size:clamp(26px,4vw,44px)}#ask p{font-size:18px;max-width:46em;margin-top:10px}
 .g{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.g button{font-size:19px;min-height:56px;padding:12px 26px}
 .L{background:var(--l);color:#fff;box-shadow:0 4px 0 #8b1c13}.R{background:var(--r);color:#fff;box-shadow:0 4px 0 #123f77}
-.fact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin-top:20px}.fact b{display:block;font:400 clamp(30px,4.6vw,52px)/1.05 "Alfa Slab One",Rockwell,serif}.fact span{display:block;margin-top:6px;line-height:1.35}
+.fact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin-top:20px}.fact b{display:block;font:400 clamp(30px,4.6vw,52px)/1.05 "Alfa Slab One",Rockwell,serif}.fact span{display:block;margin-top:6px;line-height:1.35}
 @media(max-width:640px){.fact{grid-template-columns:1fr}}
 </style>
 <section id="ask" aria-live="polite"></section>
@@ -70,19 +73,34 @@ header a{color:var(--cream);font-weight:600;text-underline-offset:4px;padding:10
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i0" viewBox="0 0 60 60"><path d="M22 38Q24 18 42 10M42 38Q42 22 42 10" fill="none" stroke="#2f6b2a" stroke-width="3.5"/><path d="M42 10Q54 6 56 16Q46 20 42 10Z" fill="#3f8a38"/><circle cx="20" cy="43" r="11" fill="#d22d27"/><circle cx="42" cy="44" r="11" fill="#b8201d"/><circle cx="16" cy="39" r="3" fill="#ff9d8f"/><circle cx="38" cy="40" r="3" fill="#ff9d8f"/></symbol>
 <symbol id="i1" viewBox="0 0 60 60"><path d="M6 32Q10 14 30 14T54 30Q58 32 54 35Q48 50 30 50T7 36Q3 34 6 32Z" fill="#f7cf2e"/><path d="M12 36Q18 47 32 47Q46 46 51 36Q48 50 30 50T12 36Z" fill="#dca510"/><ellipse cx="22" cy="23" rx="7" ry="3.5" fill="#fff0a0" transform="rotate(-24 22 23)"/></symbol>
-<symbol id="i2" viewBox="0 0 60 60"><circle cx="30" cy="50" r="6" fill="#8b5a10"/><path d="M30 7Q34 7 34 12Q46 16 46 32Q46 42 53 47H7Q14 42 14 32Q14 16 26 12Q26 7 30 7Z" fill="#efab1d"/><path d="M34 12Q46 16 46 32Q46 42 53 47H38Q40 28 34 12Z" fill="#cd8410"/></symbol>
-<symbol id="i3" viewBox="0 0 60 60"><rect x="3" y="17" width="54" height="26" rx="5" fill="#22180f"/><rect x="6" y="20" width="48" height="20" rx="3" fill="none" stroke="#f4b92b" stroke-width="1.6"/><text x="30" y="36.5" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="18" fill="#fff3d9">BAR</text></symbol>
-<symbol id="i4" viewBox="0 0 60 60"><path d="M10 8H50V20Q36 34 34 54H19Q21 35 35 21H20V27H10Z" fill="#d22d27" stroke="#7d120e" stroke-width="2.5" stroke-linejoin="round"/></symbol>
-<symbol id="i5" viewBox="0 0 60 60"><path d="M14 10H46L57 25L30 54L3 25Z" fill="#6cc7e8"/><path d="M14 10L21 25H3ZM46 10L57 25H39Z" fill="#a9e2f5"/><path d="M21 25H39L30 54Z" fill="#3a9cc4"/><path d="M14 10H46L39 25H21Z" fill="#d6f3fb"/></symbol></defs></svg>
+<symbol id="i2" viewBox="0 0 60 60"><circle cx="30" cy="33" r="21" fill="#f08a1c"/><path d="M12 43A21 21 0 0 0 51 33Q42 50 12 43Z" fill="#cf6a0b"/><circle cx="22" cy="26" r="4.5" fill="#ffc377"/><path d="M30 13Q38 3 50 8Q44 17 30 13Z" fill="#3f8a38"/></symbol>
+<symbol id="i3" viewBox="0 0 60 60"><path d="M30 13Q53 13 52 35Q50 54 30 54Q10 54 8 35Q7 13 30 13Z" fill="#6d3a92"/><path d="M30 13Q38 30 30 54" fill="none" stroke="#4d2370" stroke-width="3"/><ellipse cx="19" cy="27" rx="4" ry="7" fill="#b58ad3" transform="rotate(20 19 27)"/><path d="M30 14Q30 7 35 4" fill="none" stroke="#5a3a18" stroke-width="3.5" stroke-linecap="round"/></symbol>
+<symbol id="i4" viewBox="0 0 60 60"><path d="M4 22H56Q54 50 30 50T4 22Z" fill="#2f7a33"/><path d="M9 22H51Q49 45 30 45T9 22Z" fill="#dff0c0"/><path d="M12 22H48Q46 41 30 41T12 22Z" fill="#e2453a"/><g fill="#22180f"><ellipse cx="22" cy="28" rx="1.8" ry="3"/><ellipse cx="30" cy="34" rx="1.8" ry="3"/><ellipse cx="38" cy="28" rx="1.8" ry="3"/></g></symbol>
+<symbol id="i9" viewBox="0 0 60 60"><path d="M30 4L38 22L57 24L43 37L47 56L30 46L13 56L17 37L3 24L22 22Z" fill="#f4b92b" stroke="#9a5f06" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 14L35 26L30 33L25 26Z" fill="#fff0a0"/></symbol>
+<symbol id="i5" viewBox="0 0 60 60"><circle cx="30" cy="50" r="6" fill="#8b5a10"/><path d="M30 7Q34 7 34 12Q46 16 46 32Q46 42 53 47H7Q14 42 14 32Q14 16 26 12Q26 7 30 7Z" fill="#efab1d"/><path d="M34 12Q46 16 46 32Q46 42 53 47H38Q40 28 34 12Z" fill="#cd8410"/></symbol>
+<symbol id="i6" viewBox="0 0 60 60"><rect x="3" y="17" width="54" height="26" rx="5" fill="#22180f"/><rect x="6" y="20" width="48" height="20" rx="3" fill="none" stroke="#f4b92b" stroke-width="1.6"/><text x="30" y="36.5" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="18" fill="#fff3d9">BAR</text></symbol>
+<symbol id="i8" viewBox="0 0 60 60"><path d="M10 8H50V20Q36 34 34 54H19Q21 35 35 21H20V27H10Z" fill="#d22d27" stroke="#7d120e" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+<symbol id="i7" viewBox="0 0 60 60"><path d="M14 10H46L57 25L30 54L3 25Z" fill="#6cc7e8"/><path d="M14 10L21 25H3ZM46 10L57 25H39Z" fill="#a9e2f5"/><path d="M21 25H39L30 54Z" fill="#3a9cc4"/><path d="M14 10H46L39 25H21Z" fill="#d6f3fb"/></symbol></defs></svg>
 
 <script>
 {
-// Same prizes on both machines. The base odds return 96 cents per dollar; the other machine has every prize 8/96 less often, for 88 cents.
-const PAY=[2,5,10,25,100,500],ODDS=[.09,.04,.015,.006,.0013,.0003],HI=.96,LO=.88,BASE=PAY.reduce((s,v,i)=>s+v*ODDS[i],0);
+// Five reels, three rows, 25 lines at 4 cents. PAY is in credits of 4 cents for 3, 4 and 5 in a row from the left. Both machines share the prizes, the bonus and the jackpot;
+// they differ only in how often each symbol stops on each reel, which gives 96 cents back per dollar on one and 88 on the other.
+// Tuned to the published design sheets of a real 15-line machine (Harrigan and Dixon 2009): about a third of its spins show a win, about 61% of those pay less than the bet, and a bonus comes about every 115 spins.
+const PAY=[[6,11,23],[11,26,78],[21,66,275],[48,200,1050],[105,525,2900],[230,1385,6340],[490,2790,9870],[985,4285,12360]],JACK=77777,HI=.96,LO=.88,NEED=75000;
+const REEL={hi:[[.24603,.18891,.14059,.10105,.07743,.05739,.04282,.03188,.04,.0739],[.26655,.20467,.15231,.10947,.08389,.06218,.04639,.03454,.04,.0],[.25644,.19691,.14654,.10532,.08071,.05982,.04463,.03323,.0025,.0739],[.2721,.20893,.15548,.11175,.08564,.06347,.04735,.03526,.02,.0],[.25158,.19318,.14376,.10333,.07918,.05869,.04378,.0326,.02,.0739]],lo:[[.29208,.22428,.09318,.06698,.09193,.06814,.02838,.02113,.04,.0739],[.20784,.1596,.21273,.1529,.06542,.04849,.06479,.04825,.04,.0],[.30444,.23377,.09713,.06981,.09582,.07102,.02958,.02203,.0025,.0739],[.21218,.16292,.21716,.15608,.06678,.0495,.06614,.04925,.02,.0],[.29867,.22934,.09529,.06849,.094,.06967,.02902,.02161,.02,.0739]]};
+const LINES='11111 00000 22222 01210 21012 00100 22122 12221 10001 10101 12121 01010 21212 11011 11211 01110 21112 02020 20202 00200 22022 10201 12021 02220 20002'.split(' ').map(l=>[...l].map(Number));
+const COIN=[[116,.2],[188,.2],[264,.18],[380,.15],[532,.12],[784,.08],[1308,.05],[3420,.02]];
+// How often the better machine is ahead (percent) after N spins on it (rows) and N on the other (columns), from 40 million simulated spins.
+const ODN=[20,50,100,200,500,1000,2000,5000,10000,30000,100000],ODT=[[53.5,45.7,41.5,38.5,35.8,34.4,33.5,32.8,32.6,32.3,32.2],[61.9,54.8,50.5,47.2,43.8,41.8,40.1,38.9,38.4,38.0,37.8],[66.2,60.1,56.3,53.1,49.4,46.7,44.3,42.5,41.7,41.2,41.0],[69.0,63.9,61.0,58.4,54.9,51.8,48.6,45.8,44.5,43.8,43.5],[71.3,67.5,65.6,64.1,61.8,59.2,55.3,51.0,48.6,47.7,47.3],[72.5,69.5,68.3,67.6,66.4,64.7,61.0,55.9,52.5,51.6,51.0],[73.3,70.9,70.5,70.7,70.6,69.5,66.7,61.9,57.8,57.1,56.6],[73.8,72.1,72.4,73.5,75.1,75.1,72.3,69.2,66.5,67.9,68.2],[74.0,72.6,73.2,74.9,77.2,77.6,74.3,72.5,72.6,76.9,79.2],[74.2,73.0,73.8,75.9,79.1,80.2,77.3,75.4,76.8,85.1,90.2],[74.3,73.1,74.0,76.2,79.8,81.3,78.3,76.3,79.0,90.1,97.1]];
 const $=i=>document.getElementById(i),SIDE=['Left','Right'],COL=['#cf3427','#2366b5'],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const money=v=>(v<0?'\u2212$':'$')+Math.abs(v).toLocaleString('en-US'),cents=r=>Math.round(r*100)+'\u00a2',ico=i=>`<svg viewBox="0 0 60 60"><use href="#i${i}"/></svg>`,rnd=n=>Math.floor(Math.random()*n);
-const table=r=>{let a=0;return ODDS.map(p=>a+=p*r/BASE)},variance=r=>PAY.reduce((s,v,i)=>s+v*v*ODDS[i]*r/BASE,0)-r*r;
-const draw=t=>{const u=Math.random();if(u>=t[5])return -1;let i=0;while(u>=t[i])i++;return i};
+const cash=c=>(c<0?'\u2212$':'$')+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),axis=v=>(v<0?'\u2212$':'$')+Math.abs(v).toLocaleString('en-US'),cents=r=>Math.round(r*100)+'\u00a2',ico=(i,c='')=>`<svg viewBox="0 0 60 60" class="${c}"><use href="#i${i}"/></svg>`,rnd=n=>Math.floor(Math.random()*n);
+const cum=R=>R.map(q=>{let a=0;return q.map(p=>a+=p)}),TAB={hi:cum(REEL.hi),lo:cum(REEL.lo)},tier=c=>c<=0?-1:c<100?0:c<500?1:c<2000?2:c<1e4?3:c<JACK?4:5;
+const G=new Uint8Array(15);let coinsWon=null; // the screen, reel by reel, and the last bonus
+const fill=t=>{for(let r=0;r<5;r++){const q=t[r];for(let k=0;k<3;k++){const u=Math.random();let i=0;while(i<9&&u>=q[i])i++;G[r*3+k]=i}}};
+const len=l=>{const a=G[l[0]];if(a===9||a!==G[3+l[1]]||a!==G[6+l[2]])return 0;return a===8?3:a!==G[9+l[3]]?3:a!==G[12+l[4]]?4:5};
+const star=r=>G[r]===9||G[r+1]===9||G[r+2]===9;
+function pay(){let w=0;for(const l of LINES){const n=len(l);if(n){const a=G[l[0]];w+=a===8?JACK:PAY[a][n-3]*4}}coinsWon=null;if(star(0)&&star(6)&&star(12)){coinsWon=[];for(let k=0;k<5;k++){let u=Math.random(),i=0;while(i<7&&u>=COIN[i][1])u-=COIN[i++][1];coinsWon.push(COIN[i][0]);w+=COIN[i][0]}}return w}
 // Sound, made on the spot with no audio files. Each machine plays from its own side.
 let ac=null,out,on=true;try{on=localStorage.getItem('slot-sound')!=='off'}catch{}
 const wake=()=>{if(!on)return false;if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;ac=new A();out=ac.createGain();out.gain.value=.55;const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=6;out.connect(c);c.connect(ac.destination)}if(ac.state==='suspended')ac.resume().catch(()=>{});return true};
@@ -98,30 +116,39 @@ function prize(i,k){if(!wake())return;if(k<4){const n=[2,3,4,6][k];for(let j=0;j
 const reelSound=(is,stops)=>{if(!wake())return;const end=stops[stops.length-1];for(let t=0;t<end;t+=.058)click(is.length>1?-1:is[0],t);is.forEach(i=>stops.forEach(t=>thunk(i,t)))};
 let lastBlip=0,lastTick=0;const blip=(i,k)=>{const n=performance.now();if(k>=3)prize(i,k);else if(n-lastBlip>55&&wake()){lastBlip=n;bell(i,[880,1047,1319][k],0,.16,.3)}},tick=()=>{const n=performance.now();if(n-lastTick>62&&wake()){lastTick=n;click(-1,0,.04)}};
 const verdict=ok=>{if(wake())(ok?[523,659,784]:[330,262]).forEach((f,j)=>note(-1,f,j*.15,.5,.24))};
+const bonusSound=()=>{if(wake())[523,659,784,1047,1319,1568,2093].forEach((f,j)=>note(-1,f,j*.09,.5,.3))},flip=(i,k)=>{if(wake())bell(i,SCALE[k],0,.35,.45)};
 const label=()=>{$('snd').textContent=on?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',on)};$('snd').onclick=()=>{on=!on;try{localStorage.setItem('slot-sound',on?'on':'off')}catch{}label();if(on){wake();out.gain.value=.55;bell(-1,784,0,.3,.24)}else if(ac)out.gain.value=0};label();
 let M,busy=false,done=false,tries=0,right=0;
-const fresh=()=>{const best=rnd(2);M=[0,1].map(i=>{const r=i===best?HI:LO;return{r,t:table(r),n:0,back:0,h:[0],big:[]}});done=false;[0,1].forEach(i=>{$('r'+i).innerHTML=[4,5,4].map((s,k)=>`<div class="reel"><div class="strip">${ico((s+i+k)%6)}</div></div>`).join('');say(i,'Ready')});show();ask()};
-const say=(i,t,c='')=>{const w=$('w'+i);w.textContent=t;w.className='win '+c;void w.offsetWidth};
-function spin(m){const k=draw(m.t),v=k<0?0:PAY[k];m.n++;m.back+=v;m.h.push(m.back-m.n);if(v>=100)m.big.push([m.n,v]);return k}
-const faces=k=>{if(k>=0)return[k,k,k];let a;do a=[rnd(6),rnd(6),rnd(6)];while(a[0]===a[1]&&a[1]===a[2]);return a};
-function show(){M.forEach((m,i)=>{const v=m.back-m.n;$('n'+i).innerHTML=`${money(v)}<small>${v>0?'You\u2019re ahead':v<0?'You\u2019re behind':'Even'}</small>`;$('s'+i).textContent=m.n.toLocaleString('en-US');$('p'+i).textContent=m.n?'$'+(m.back/m.n).toFixed(2):'\u2013'});chart()}
+const fresh=()=>{const best=rnd(2);M=[0,1].map(i=>{const k=i===best?'hi':'lo';return{r:k==='hi'?HI:LO,t:TAB[k],n:0,back:0,h:[0],big:[],wins:0,small:0}});done=false;[0,1].forEach(i=>{$('r'+i).innerHTML='<div class="reel"><div class="strip"></div></div>'.repeat(5);fill(M[i].t);paint(i);say(i,'Ready')});show();ask()};
+const paint=i=>{const g=[...G];clear(i);$('r'+i).querySelectorAll('.strip').forEach((s,r)=>{s.style.transition='none';s.style.transform='none';s.innerHTML=ico(g[r*3])+ico(g[r*3+1])+ico(g[r*3+2])})};
+const clear=i=>{const b=$('r'+i);b.classList.remove('won');b.querySelectorAll('.lines,.bonus').forEach(x=>x.remove());b.querySelectorAll('.on').forEach(x=>x.classList.remove('on'))};
+// light up the winning symbols and draw the lines that paid
+function light(i,g){G.set(g);const b=$('r'+i),st=b.querySelectorAll('.strip'),won=LINES.map(l=>[l,len(l)]).filter(x=>x[1]);if(!won.length)return;won.forEach(([l,n])=>{for(let r=0;r<n;r++)st[r].children[l[r]].classList.add('on')});b.classList.add('won');
+ b.insertAdjacentHTML('beforeend',`<svg class="lines" viewBox="0 0 50 30" preserveAspectRatio="none">${won.slice(0,4).map(([l,n])=>`<polyline points="${l.slice(0,n).map((k,r)=>`${r*10+5},${k*10+5}`).join(' ')}"/>`).join('')}</svg>`)}
+const seq=[0,0],say=(i,t,c='')=>{seq[i]++;const w=$('w'+i);w.textContent=t;w.className='win '+c;void w.offsetWidth};
+function spin(m){fill(m.t);const w=pay();m.n++;m.back+=w;if(w){m.wins++;if(w<100)m.small++}m.h.push((m.back-100*m.n)/100);if(w>=2000)m.big.push([m.n,w]);return w}
+function show(){M.forEach((m,i)=>{const v=m.back-100*m.n;$('n'+i).innerHTML=`${cash(v)}<small>${v>0?'You\u2019re ahead':v<0?'You\u2019re behind':'Even'}</small>`;$('s'+i).textContent=m.n.toLocaleString('en-US');$('p'+i).textContent=m.n?'$'+(m.back/100/m.n).toFixed(2):'\u2013'});chart()}
 function lock(b){busy=b;['one0','ten0','one1','ten1','b1','b100'].forEach(i=>$(i).disabled=b||done);if(!done)document.querySelectorAll('#ask button').forEach(x=>x.disabled=b||!enough())}
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),enough=()=>M[0].n>=20&&M[1].n>=20;
 
-// one visible spin: each reel rolls down to its symbol, left to right
-async function roll(is){const ks=is.map(i=>{say(i,'\u2026');const k=spin(M[i]),f=faces(k);[...$('r'+i).querySelectorAll('.strip')].forEach((s,j)=>{const n=still?1:9+j*5;s.style.transition='none';s.innerHTML=ico(f[j])+Array.from({length:n-1},()=>ico(rnd(6))).join('');s.style.transform=`translateY(-${(n-1)*100}%)`;void s.offsetWidth;s.style.transition=`transform ${.55+j*.22}s cubic-bezier(.2,.6,.25,1)`;s.style.transform='none'});return k});reelSound(is,still?[0]:[.55,.77,.99]);
- await wait(still?50:1010);is.forEach((i,q)=>{result(i,ks[q]);if(ks[q]>=0)prize(i,ks[q])});show()}
-const result=(i,k)=>k<0?say(i,'No win'):say(i,`Won ${money(PAY[k])}`,PAY[k]>=100?'hit big':'hit');
+// one visible spin: each reel rolls down to its three symbols, left to right
+async function roll(is){const rs=is.map(i=>{clear(i);say(i,'\u2026');const w=spin(M[i]),g=[...G],c=coinsWon;[...$('r'+i).querySelectorAll('.strip')].forEach((s,j)=>{const n=still?0:9+j*4;s.style.transition='none';s.innerHTML=[0,1,2].map(k=>ico(g[j*3+k])).join('')+Array.from({length:n},()=>ico(rnd(10))).join('');s.style.transform=`translateY(-${n/3*100}%)`;void s.offsetWidth;s.style.transition=`transform ${.45+j*.15}s cubic-bezier(.2,.6,.25,1)`;s.style.transform='none'});return{w,g,c}});reelSound(is,still?[0]:[.45,.6,.75,.9,1.05]);
+ await wait(still?50:1070);is.forEach((i,q)=>{const{w,g,c}=rs[q];light(i,g);const line=w-(c?c.reduce((a,b)=>a+b):0);if(c)return;if(!w)return say(i,'No win');prize(i,tier(w));count(i,line)});
+ await Promise.all(is.map((i,q)=>rs[q].c&&bonus(i,rs[q])));show()}
+const result=(i,w)=>w?say(i,`Won ${cash(w)}`,tier(w)>=3?'hit big':'hit'):say(i,'No win');
+// wins count up, longer for bigger ones
+function count(i,w){result(i,w);if(still||w<200)return;const me=seq[i],t0=performance.now(),T=Math.min(3000,500+w*.35),el=$('w'+i);const f=()=>{if(seq[i]!==me)return;const p=Math.min(1,(performance.now()-t0)/T);el.textContent=`Won ${cash(Math.round(w*p))}`;if(p<1)requestAnimationFrame(f)};f()}
+async function bonus(i,{w,c}){const b=$('r'+i);say(i,'Bonus!','hit big');bonusSound();let sum=w-c.reduce((a,x)=>a+x);await wait(still?50:900);b.insertAdjacentHTML('beforeend',`<div class="bonus"><b>Bonus</b>${'<i></i>'.repeat(5)}</div>`);const el=b.querySelectorAll('.bonus i');for(let k=0;k<5;k++){await wait(still?20:430);el[k].textContent=cash(c[k]);el[k].classList.add('up');flip(i,k);sum+=c[k];say(i,`Won ${cash(sum)}`,'hit')}await wait(still?20:300);prize(i,Math.max(3,tier(w)));result(i,w)}
 // many spins: the reels flicker and the chart grows
-async function run(is,n){const t0=performance.now(),dur=still?1:n>10?2600:1100;let d=0;const best=is.map(()=>-1);
- while(d<n){const want=Math.min(n,Math.max(d+1,Math.ceil(n*(performance.now()-t0)/dur)));for(;d<want;d++)is.forEach((i,q)=>{const k=spin(M[i]);best[q]=Math.max(best[q],k);if(k>=0)blip(i,k);if(d===want-1){const f=faces(k);$('r'+i).querySelectorAll('.strip').forEach((s,j)=>{s.style.transition='none';s.style.transform='none';s.innerHTML=ico(f[j])})}if(k>=3||d===want-1)result(i,k)});tick();show();await new Promise(requestAnimationFrame)}
- is.forEach((i,q)=>best[q]<0?say(i,`No wins in ${n}`):say(i,`Best win: ${money(PAY[best[q]])}`,PAY[best[q]]>=100?'hit big':'hit'))}
+async function run(is,n){const t0=performance.now(),dur=still?1:n>10?3200:2600;let d=0;const best=is.map(()=>0);is.forEach(clear);
+ while(d<n){const want=Math.min(n,Math.max(d+(n>10?1:0),Math.ceil(n*(performance.now()-t0)/dur)));for(;d<want;d++)is.forEach((i,q)=>{const w=spin(M[i]),g=[...G],b=coinsWon;best[q]=Math.max(best[q],w);if(w)blip(i,tier(w));if(d===want-1){paint(i);light(i,g)}if(w>=2000||d===want-1)b?say(i,`Bonus! ${cash(w)}`,'hit big'):result(i,w)});tick();show();await new Promise(requestAnimationFrame)}
+ if(n<=10)await wait(still?0:500);is.forEach((i,q)=>say(i,best[q]?`Best win: ${cash(best[q])}`:`No wins in ${n}`,best[q]?best[q]>=2000?'hit big':'hit':''))}
 async function play(f){if(busy||done)return;lock(true);await f();lock(false);if(enough()&&!asked)ask()}
 [0,1].forEach(i=>{$('one'+i).onclick=()=>play(()=>roll([i]));$('ten'+i).onclick=()=>play(()=>run([i],10))});$('b1').onclick=()=>play(()=>roll([0,1]));$('b100').onclick=()=>play(()=>run([0,1],100));
 
-function chart(){const s=$('svg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const T=8,B=24,L=58,R=74,X=Math.max(50,M[0].n,M[1].n);let lo=-20,hi=20;M.forEach(m=>{for(const v of m.h){if(v<lo)lo=v;if(v>hi)hi=v}});const pad=(hi-lo)*.07;lo-=pad;hi+=pad;
+function chart(){const s=$('svg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const T=8,B=24,L=66,R=60,X=Math.max(50,M[0].n,M[1].n);let lo=-20,hi=20;M.forEach(m=>{for(const v of m.h){if(v<lo)lo=v;if(v>hi)hi=v}});const pad=(hi-lo)*.07;lo-=pad;hi+=pad;
  const x=n=>L+(W-L-R)*n/X,y=v=>T+(H-T-B)*(hi-v)/(hi-lo);let step=10**Math.floor(Math.log10((hi-lo)/3));while((hi-lo)/step>5)step*=(''+step)[0]==='2'?2.5:2;
- let o='';for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#22180f':'#dccfb0'}" stroke-width="${v===0?2:1}"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${v===0?'Even':money(v)}</text>`;
+ let o='';for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#22180f':'#dccfb0'}" stroke-width="${v===0?2:1}"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${v===0?'Even':axis(v)}</text>`;
  o+=`<text x="${L}" y="${H-5}">0</text><text x="${W-R}" y="${H-5}" text-anchor="end">${X.toLocaleString('en-US')} spins</text>`;
  const ends=M.map((m,i)=>({i,y:y(m.h[m.n]),v:m.h[m.n]}));if(Math.abs(ends[0].y-ends[1].y)<17){const c=(ends[0].y+ends[1].y)/2,up=ends[0].y<=ends[1].y?0:1;ends[up].y=c-9;ends[1-up].y=c+9}
  M.forEach((m,i)=>{const h=m.h,px=Math.max(1,Math.floor(h.length/((W-L-R)*1.5)));let d='';if(px<2)h.forEach((v,n)=>d+=(n?'L':'M')+x(n).toFixed(1)+' '+y(v).toFixed(1));else for(let a=0;a<h.length;a+=px){let mn=a,mx=a;const e=Math.min(h.length,a+px);for(let n=a;n<e;n++){if(h[n]<h[mn])mn=n;if(h[n]>h[mx])mx=n}[Math.min(mn,mx),Math.max(mn,mx)].forEach(n=>d+=(d?'L':'M')+x(n).toFixed(1)+' '+y(h[n]).toFixed(1))}
@@ -132,20 +159,19 @@ const ro=new ResizeObserver(()=>M&&chart());ro.observe($('svg'));
 let asked=false;
 function ask(){asked=enough();$('ask').innerHTML=`<h2>Which one pays back more?</h2><p>${asked?'Answer now, or keep playing until you\u2019re sure.':'Play at least 20 spins on each before you answer.'}</p><div class="g"><button class="L" id="g0" ${asked?'':'disabled'}>Left pays more</button><button class="R" id="g1" ${asked?'':'disabled'}>Right pays more</button></div>`;[0,1].forEach(i=>$('g'+i).onclick=()=>{if(!busy)answer(i)})}
 
-// How often would these exact numbers of spins point to the better machine? Replayed many times; past 4,000 spins each a bell curve is close enough.
-function odds(a,b){const va=variance(HI)/a,vb=variance(LO)/b;if(Math.min(a,b)>4000){const z=(HI-LO)/Math.sqrt(va+vb),t=1/(1+.2316419*z);return 1-Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))))}
- const R=Math.min(6000,Math.max(900,Math.floor(5e6/(a+b)))),ta=table(HI),tb=table(LO),avg=(t,n)=>{let s=0;for(let i=0;i<n;i++){const k=draw(t);if(k>=0)s+=PAY[k]}return s/n};let w=0;for(let r=0;r<R;r++){const p=avg(ta,a),q=avg(tb,b);w+=p>q?1:p===q?.5:0}return w/R}
-const NEED=Math.round(1.645**2*(variance(HI)+variance(LO))/(HI-LO)**2/1000)*1000;
+// How often this many spins would point to the better machine, read from the table above
+function odds(a,b){const at=n=>{n=Math.log(Math.min(1e5,Math.max(20,n)));let i=0;while(i<ODN.length-2&&n>Math.log(ODN[i+1]))i++;const p=Math.log(ODN[i]);return[i,(n-p)/(Math.log(ODN[i+1])-p)]},[i,u]=at(a),[j,v]=at(b);return((ODT[i][j]*(1-u)+ODT[i+1][j]*u)*(1-v)+(ODT[i][j+1]*(1-u)+ODT[i+1][j+1]*u)*v)/100}
 function answer(g){const best=M[0].r>M[1].r?0:1,ok=g===best;done=true;lock(false);tries++;if(ok)right++;verdict(ok);const p=Math.round(odds(M[best].n,M[1-best].n)*100),ahead=M.map(m=>m.back/m.n),led=ahead[0]===ahead[1]?-1:ahead[0]>ahead[1]?0:1;
- $('ask').innerHTML=`<h2>${ok?'Right.':'Wrong.'} ${SIDE[best]} pays back more.</h2><p>${ok?(p<75?'But your results could hardly have told you that.':'You played long enough to have a real edge.'):led===g?`${SIDE[g]} really was paying better while you played. That was luck.`:led<0?'The two were dead even while you played.':`Your own results were pointing at ${SIDE[best]}.`}</p>
- <div class="fact"><div><b>${cents(HI)} or ${cents(LO)}</b><span>What ${SIDE[best]} and ${SIDE[1-best]} pay back per dollar over the long run. Both keep some of your money.</span></div><div><b>${p}%</b><span>How often the better machine comes out ahead after the number of spins you played. Tossing a coin gets 50%.</span></div><div><b>${NEED.toLocaleString('en-US')}</b><span>Spins you\u2019d need on each to be right 95% of the time. At ten a minute, that\u2019s about ${Math.round(NEED/600)} hours per machine.</span></div></div>
+ $('ask').innerHTML=`<h2>${ok?'Correct.':'Wrong.'} ${SIDE[best]} pays back more.</h2><p>${ok?(p<75?'But your results could hardly have told you that.':'You played long enough to have a real edge.'):led===g?`${SIDE[g]} really was paying better while you played. That was luck.`:led<0?'The two were dead even while you played.':`Your own results were pointing at ${SIDE[best]}.`}</p>
+ <div class="fact"><div><b>${cents(HI)} or ${cents(LO)}</b><span>What ${SIDE[best]} and ${SIDE[1-best]} pay back per dollar over the long run. Both keep some of your money.</span></div><div><b>${p}%</b><span>How often the better machine comes out ahead after the number of spins you played. Tossing a coin gets 50%.</span></div><div><b>${NEED.toLocaleString('en-US')}</b><span>Spins you\u2019d need on each to be right 95% of the time. At ten a minute, that\u2019s about ${Math.round(NEED/600)} hours per machine.</span></div><div><b>${(M[0].small+M[1].small).toLocaleString('en-US')} of ${(M[0].wins+M[1].wins).toLocaleString('en-US')}</b><span>Your \u201cwins\u201d that paid less than the $1 they cost. The machine played the winning sound anyway. Real ones do too.</span></div></div>
  <div class="g"><button id="long">Show me 100,000 spins on each</button><button id="new">Two new machines</button></div><p id="tail">${tries>1?`You\u2019ve been right ${right} of ${tries} times.`:''}</p>`;
  $('new').onclick=()=>{if(!busy){fresh();lock(false);scrollTo({top:0,behavior:still?'auto':'smooth'})}};$('long').onclick=long;$('ask').scrollIntoView({behavior:still?'auto':'smooth',block:'nearest'})}
 async function long(){if(busy)return;busy=true;$('long').disabled=$('new').disabled=true;const N=1e5,F=still?1:110;$('ch').scrollIntoView({behavior:still?'auto':'smooth',block:'center'});await wait(still?0:450);
  for(let f=1;f<=F;f++){M.forEach(m=>{const to=Math.max(m.n,Math.round(N*(f/F)**1.7));while(m.n<to)spin(m)});show();await new Promise(requestAnimationFrame)}
- M.forEach((m,i)=>say(i,'100,000 spins'));const v=M.map(m=>m.back-m.n),b=M[0].r>M[1].r?0:1,sep=v[b]>v[1-b];busy=false;$('new').disabled=false;$('long').remove();
- $('tail').textContent=`${SIDE[b]}, the better one, ${v[b]<0?'took':'is up'} ${money(Math.abs(v[b]))}. ${SIDE[1-b]} ${v[1-b]<0?'took':'is up'} ${money(Math.abs(v[1-b]))}. ${sep?(v[b]<0?'Every spin is a surprise. The slope isn\u2019t.':'Even now, luck is still in the picture.'):'Even after all that, the worse machine is ahead. That\u2019s how strong luck is.'}`}
-$('pays').innerHTML='<span>Three in a row pays</span>'+PAY.map((v,i)=>`<span>${ico(i)}$${v}</span>`).reverse().join('');
-fresh();window.__t={prize,reelSound,verdict,ac:()=>ac,M:()=>M,odds,NEED,spin,table,draw,HI,LO,PAY};
+ M.forEach((m,i)=>(paint(i),say(i,'100,000 spins')));const v=M.map(m=>m.back-100*m.n),b=M[0].r>M[1].r?0:1,sep=v[b]>v[1-b];busy=false;$('new').disabled=false;$('long').remove();
+ $('tail').textContent=`${SIDE[b]}, the better one, ${v[b]<0?'took':'is up'} ${cash(Math.abs(v[b]))}. ${SIDE[1-b]} ${v[1-b]<0?'took':'is up'} ${cash(Math.abs(v[1-b]))}. ${sep?(v[b]<0?'Every spin is a surprise. The slope isn\u2019t.':'Even now, luck is still in the picture.'):'Even after all that, the worse machine is ahead. That\u2019s how strong luck is.'}`}
+$('pays').innerHTML=`<span>${ico(8).repeat(3)}${cash(JACK)}</span><span>${ico(9).repeat(3)}Bonus, on reels 1, 3 and 5</span>`;
+$('tab').querySelector('div').innerHTML=`<table><tr><th></th><th>3 in a row</th><th>4</th><th>5</th></tr>${PAY.map((p,i)=>`<tr><td>${ico(i)}</td>${p.map(v=>`<td>${cash(v*4)}</td>`).join('')}</tr>`).reverse().join('')}</table><p>Per line, counted from the left reel. Prizes on different lines add up.</p>`;
+fresh();window.__t={spin,prize,reelSound,verdict,bonusSound,ac:()=>ac,M:()=>M,odds,NEED,TAB,fill,pay,G,LINES,coins:()=>coinsWon,light,paint,bonus,HI,LO};
 }
 </script></body></html>
