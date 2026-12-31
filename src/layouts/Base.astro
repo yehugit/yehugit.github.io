@@ -4,7 +4,7 @@ import Logo from '../components/Logo.astro';
 import { site, links, email } from '../data/site.js';
 const { title, description = site.description, image = '/ye-hu.jpg' } = Astro.props;
 const full = title ? `${title} | Ye Hu` : 'Ye Hu | Professor of Marketing, University of Houston';
-const nav = [['Research', '/research/'], ['Teaching', '/teaching/'], ['Books', '/books/'], ['Conjoint', '/conjoint/'], ['About', '/about/']];
+const nav = [['Research', '/research/'], ['Teaching', '/teaching/'], ['Books', '/books/'], ['Conjoint', '/conjoint/'], ['Games', '/games/'], ['About', '/about/']];
 const path = Astro.url.pathname;
 ---
 <!doctype html>

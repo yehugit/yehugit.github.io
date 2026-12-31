@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+// Each game is a single page in public/games/<slug>/, with a 1200 x 750 picture in public/games/<slug>.jpg.
+const games = [
+  { slug: 'sight-unseen', name: 'Sight Unseen', line: 'What you say you want, and what you choose',
+    text: 'Pick two things you want in a partner. Then choose between two strangers, eight times, knowing only what they say. The end shows how your choices compare with what you asked for.' },
+  { slug: 'can-you-tell', name: 'Can You Tell?', line: 'Two slot machines, and only one is the better bet',
+    text: 'One machine pays back more than the other. Play both, watch your money rise and fall, and say which one it is. It is harder than it looks.' },
+];
+---
+<Base title="Games" description="Short games by Ye Hu about how people choose and how chance fools us. Free to play in a browser.">
+  <div class="wrap">
+    <div class="open"><h1>Games</h1><p>Short games about how people choose, and how chance fools us.</p></div>
+    {games.map((g, i) => <section>
+      <a class="shot" href={`/games/${g.slug}/`} tabindex="-1" aria-hidden="true"><img src={`/games/${g.slug}.jpg`} width="1200" height="750" alt="" loading={i ? 'lazy' : 'eager'}></a>
+      <div><h2><a href={`/games/${g.slug}/`}>{g.name}</a></h2>
+        <p class="sub">{g.line}</p>
+        <p>{g.text}</p>
+        <div class="btns"><a class="btn" href={`/games/${g.slug}/`}>Play {g.name}</a></div></div>
+    </section>)}
+  </div>
+</Base>
+<style>
+  section { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.6rem clamp(2rem, 5vw, 5rem); align-items: center; border-top: 3px solid var(--ink); padding-block: clamp(1.8rem, 3vw, 2.6rem) clamp(2.6rem, 5vw, 4rem); }
+  section h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); margin-bottom: 1rem; }
+  section h2 a { text-decoration: none; }
+  .shot { display: block; }
+  .shot img { width: 100%; }
+  .sub { font-size: 1.3rem; font-weight: 600; line-height: 1.35; }
+  @media (max-width: 48rem) { section { grid-template-columns: minmax(0, 1fr); } }
+</style>

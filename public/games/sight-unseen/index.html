@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sight unseen | Ye Hu</title>
+<meta name="description" content="A one-minute game about what you say you want and what you choose. Eight questions, two strangers, no pictures.">
+<link rel="canonical" href="https://dryehu.com/games/sight-unseen/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Sight unseen"><meta property="og:description" content="Eight questions. Two strangers. No pictures."><meta property="og:image" content="https://dryehu.com/games/sight-unseen.jpg">
+<script src="/analytics.js" async></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* Two strangers, two colour fields: yellow is always the left voice, pink the right. Ink is the wall between them; tomato is for the one thing to press. */
+:root{--y:#ffd23f;--p:#ff9ebb;--ink:#2b1130;--t:#e02d1b;--c:#fff6e6;--yd:#eab400;--pd:#f0759b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--ink);color:var(--ink);font:400 17px/1.45 Figtree,Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05;margin:0}p{margin:0}
+button{font:800 17px/1.2 Figtree,Verdana,sans-serif;color:inherit;border:0;cursor:pointer;min-height:48px;padding:12px 22px;border-radius:99px;background:var(--ink);color:var(--c)}
+button.go{background:var(--t);color:#fff;font-size:20px;padding:15px 34px}
+:focus-visible{outline:4px solid var(--t);outline-offset:3px}
+section{display:none;min-height:100%}section.on{display:grid;animation:in .35s}
+@keyframes in{from{opacity:0}}
+.sil{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(62%,330px);display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#s0{grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+#s0>i{position:relative;background:var(--y);min-height:100%}#s0>i+i{background:var(--p)}
+#s0 .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,8vh,90px) 20px 24px;gap:14px}
+#s0 h1{font-size:clamp(42px,12vw,146px);letter-spacing:-.02em}
+#s0 .tag{font-size:clamp(19px,2.6vw,27px);font-weight:600}
+#s0 #start{margin-top:12px}.mg{color:inherit;font-weight:600;text-underline-offset:4px;padding:12px 4px}#s0 .tag{text-wrap:balance}
+</style>
+<section id="s0" class="on"><i><svg class="sil" viewBox="0 0 200 230" aria-hidden="true"><path fill="#eab400" d="M8 230C10 180 58 176 80 166C60 150 52 124 52 96C52 54 72 32 100 32S148 54 148 96C148 124 140 150 120 166C142 176 190 180 192 230Z"/></svg></i><i><svg class="sil" viewBox="0 0 200 230" aria-hidden="true"><path fill="#f0759b" d="M8 230C10 180 58 176 80 166C60 150 52 124 52 96C52 54 72 32 100 32S148 54 148 96C148 124 140 150 120 166C142 176 190 180 192 230Z"/></svg></i>
+<div class="mid"><h1>Sight unseen</h1><p class="tag">Eight questions. Two strangers. No pictures.</p>
+<button class="go" id="start">Start</button><a class="mg" href="/games/">More games</a></div></section>
+
+<style>
+#s1{background:var(--c);align-content:center;justify-items:center;gap:22px;padding:32px 20px;text-align:center}
+#s1 h2,#s3 h2{font-size:clamp(34px,6vw,60px)}
+#tr{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:720px}
+#tr button{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);font-size:19px}
+#tr button[aria-pressed=true]{background:var(--ink);color:var(--c)}
+button:disabled{opacity:.35;cursor:default}
+</style>
+<section id="s1"><h2>What do you want in a partner?</h2><p>Pick two. Tap one again to change it.</p><div id="tr"></div><button class="go" id="t-go" disabled>Start listening</button></section>
+
+<style>
+#s2{grid-template-rows:auto 1fr}
+#s2 header{background:var(--ink);color:var(--c);padding:18px 20px 20px;text-align:center;display:grid;gap:12px;justify-items:center;align-content:center;min-height:150px}
+#s2 h2{text-wrap:balance;font-size:clamp(25px,4.4vw,46px);max-width:22em}
+#dots{display:flex;gap:7px}#dots i{width:22px;height:7px;border-radius:9px;background:#6c4a72}#dots i.d{background:var(--c)}
+.two{display:grid;grid-template-columns:1fr 1fr}
+.v{border-radius:0;position:relative;overflow:hidden;color:var(--ink);background:var(--y);padding:clamp(22px,5vw,64px) clamp(18px,4vw,60px) clamp(110px,24vh,230px);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:flex .3s,filter .3s,opacity .3s}
+.v+.v{background:var(--p)}
+.v span{position:relative;z-index:1;font-size:clamp(20px,2.7vw,34px);font-weight:600;line-height:1.28;max-width:17em;text-align:center;text-wrap:balance}
+.v .sil{width:min(44%,230px)}
+.v:hover .sil{transform:translateX(-50%) scale(1.06);transform-origin:bottom}.sil{transition:transform .25s}
+.two.done .v{pointer-events:none}.two.done .v:not(.pick){opacity:.18}.v.pick .sil{transform:translateX(-50%) scale(1.18);transform-origin:bottom}
+.two:not(.done) .v{animation:up .4s}@keyframes up{from{opacity:0}}
+@media(max-width:620px){#s2 .two{grid-template-columns:1fr;grid-template-rows:1fr 1fr}#s2 header{min-height:128px}#s2 .v{padding:18px 20px 74px}#s2 .v .sil{width:104px}}
+</style>
+<section id="s2"><header><div id="dots" aria-hidden="true"></div><h2 id="q" aria-live="polite"></h2></header><div class="two" id="pair"></div></section>
+
+<style>
+#s3{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+#s3 .l{background:var(--y);position:relative;overflow:hidden;padding:clamp(28px,5vw,64px) clamp(20px,4vw,56px) 200px}
+#s3 .l h2{font-size:clamp(42px,6.4vw,84px)}#s3 .l p{font-weight:600;font-size:20px;margin-bottom:8px}
+#s3 .r{background:var(--c);padding:clamp(28px,5vw,64px) clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:26px;justify-content:center}
+h3{font-size:24px;margin-bottom:10px}
+blockquote{margin:0 0 10px;font-size:18px;line-height:1.4;background:#fff;border-radius:18px;padding:13px 17px}
+.ax{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);align-items:center;margin-bottom:8px}
+.ax>b{font-weight:600;justify-self:end;padding:3px 9px;border-radius:9px;line-height:1.25;text-align:right}.ax>b:last-child{justify-self:start;text-align:left}.ax>b.said{background:var(--y);font-weight:800}
+.dt{display:flex;gap:4px;width:98px;padding:5px 7px;min-height:26px;align-items:center}.dt:nth-child(2){flex-direction:row-reverse;border-right:3px solid var(--ink)}.dt i{width:13px;height:13px;border-radius:50%;background:var(--ink);flex:none}
+.key{font-size:15px;margin-bottom:12px}.acts{display:flex;flex-wrap:wrap;gap:10px}#s3 .l .who{font-weight:600;font-size:clamp(18px,2.2vw,23px);margin-top:14px}
+@media(max-width:480px){.dt{width:76px;gap:3px;padding:5px 4px}.dt i{width:11px;height:11px}.ax>b{font-size:15px;padding:3px 6px}}
+#s3 .r>button{align-self:flex-start}
+@media(max-width:700px){#s3{grid-template-columns:1fr}#s3 .l{padding:22px 20px 124px}#s3 .l .sil{width:92px}#s3 .r{padding:22px 20px 26px;gap:18px;justify-content:flex-start}}
+</style>
+<section id="s3"><div class="l"><p>Your blind match is</p><h2 id="m-type"></h2><p class="who" id="m-who"></p><svg class="sil" viewBox="0 0 200 230" aria-hidden="true"><path fill="#eab400" d="M8 230C10 180 58 176 80 166C60 150 52 124 52 96C52 54 72 32 100 32S148 54 148 96C148 124 140 150 120 166C142 176 190 180 192 230Z"/></svg></div>
+<div class="r"><div><h3>You fell for this</h3><div id="m-q"></div></div><div><h3 id="m-head"></h3><p class="key">Each dot is a round where the two of them differed on it, and which way you went. Yellow is what you said you wanted.</p><div id="m-sc"></div></div><div class="acts"><button class="go" id="again">Play again</button><button id="copy">Copy my result</button><a class="mg" href="/games/">More games</a></div></div></section>
+
+<script>
+{
+// traits: funny, organized, outgoing, ambitious, blunt, sincere (each -2..2, minus = the opposite pole)
+const POLES=[['funny','serious'],['organized','spontaneous'],['outgoing','happy at home'],['ambitious','easygoing'],['blunt','gentle'],['sincere','hard to read']];
+// label, trait, direction. Any two can be picked, opposites included.
+const BTN=[['Funny',0,1],['Sincere',5,1],['Organized',1,1],['Spontaneous',1,-1],['Outgoing',2,1],['Happy at home',2,-1],['Ambitious',3,1],['Easygoing',3,-1],['Blunt',4,1],['Gentle',4,-1]];
+// each question, and how much it shows of each trait
+const Q=[['What’s your perfect Sunday?',[.2,.6,1,.5,.1,0.1]],['What’s your worst habit?',[.2,1,.2,.5,.5,0.3]],['We disagree about something. What do you do?',[.6,.3,.1,.2,1,0.7]],['You find an extra $1,000. Where does it go?',[.2,.8,.5,.9,.1,0.2]],['How would your friends describe you?',[.8,.4,1,.3,.3,0.5]],['I had an awful day. What do you do?',[.8,.5,.2,.2,.9,0.9]],['Where are you in ten years?',[.2,.4,.7,1,.2,0.5]],['Tell me something you shouldn’t say on a first date.',[.9,.3,.3,.3,.8,0.6]]];
+const C=[
+{t:'The Slow Sunday',x:[0,-1,-2,-2,-1,-1],y:34,j:'piano tuner',a:['Coffee until it goes cold and a book I’ve already read. If the phone rings, it rings.','I say “let’s leave in five minutes” while I’m still in a towel.','I go quiet and fold laundry. Give me an hour and I’ll come find you.','A better mattress. I’ve thought about this longer than I should admit.','“Is that one still coming?” Then they save me the seat by the door.','Blanket, soup, no questions. You can tell me tomorrow, or never.','Same street, same coffee place. Maybe a dog who’s bad at everything.','I’ve left two weddings by saying I had to get something from the car.']},
+{t:'The One With a Plan',x:[-1,2,0,1,0,1],y:33,j:'pharmacist',a:['Groceries by nine, run by ten, and then I’m all yours. “All yours” is on the calendar.','I reload the dishwasher after you’ve loaded it. I try to wait until you’re asleep.','I write down both sides first. It sounds cold, but it keeps me from saying something dumb.','Half to savings, half to the trip we keep saying we’ll take. I’d book it that night.','The one with the tickets, the charger, and everybody’s allergies memorized.','I take one thing off your list without asking. Dinner, the car, calling your mother.','House nearly paid off, knees still good, one big trip a year. I’ve done the math.','I looked at the menu before I came. I know what you should order, too.']},
+{t:'The Life of the Party',x:[2,-1,2,0,0,-1],y:31,j:'emergency room nurse',a:['Brunch for four that turns into eleven, plus somebody’s cousin with a guitar.','I invite people over and forget to tell you. They’re usually already in the elevator.','I make a joke too early, get in trouble for it, then apologize properly.','Dinner for everyone I love until it runs out. So, one very good dinner.','“Loud, but worth it.” That’s from an actual birthday card.','I do the voice. You’ll learn the voice. You’ll hate that it works.','A big kitchen table, and never once eating at it alone.','I’ve sung karaoke at a funeral. They asked. I need you to know that they asked.']},
+{t:'The Big Dreamer',x:[0,1,1,2,0,0],y:32,j:'food truck owner',a:['Up early, two hours on the thing I’m building, then somewhere new for lunch.','I answer email at dinner. I’m telling you now so it isn’t a surprise.','I want to fix it tonight. I’m learning that some people want to sleep first.','Straight into the business. Only ask me about it if you have an hour.','“Exhausting, but I’d invest.” A friend said that, and then actually did.','I ask what you want to do about it. Then I remember to ask how you feel.','My name on the door, and home for dinner more often than I am now.','I’ve already wondered if you’d move to another city. Too soon?']},
+{t:'The Honest Friend',x:[1,-1,-1,-1,2,1],y:35,j:'electrician',a:['A long walk, a bad diner, and a debate about something that doesn’t matter at all.','If you ask whether I like the haircut, I’ll tell you.','I say it once, plainly, and then I’m done. I don’t keep a list.','Honestly? Rent. Then tacos. I’m not going to make up a nicer answer.','The one they call before they send the text they shouldn’t send.','I’ll tell you if you were wrong. After I feed you.','No idea, and I don’t trust people who know. Happy, and not faking it.','I almost canceled. Twice. I’m glad I didn’t, so far.']},
+{t:'The Soft Landing',x:[-1,1,-1,-1,-2,2],y:36,j:'veterinarian',a:['Farmers market, something slow in the oven, and you asleep on the couch by three.','I say “it’s fine” when it isn’t. I’m working on it.','I’d rather hold your hand and be wrong than win.','My mom’s roof. And flowers for you, because you’d never buy them.','The one who remembers what you were nervous about and asks how it went.','I put your phone in a drawer and sit on the kitchen floor with you.','A small garden, the same people, and you still telling me about your day.','I cried at a commercial this week. It was for tires.']},
+{t:'The Wild Card',x:[1,-2,1,-1,1,-1],y:30,j:'river guide',a:['We pick a direction and drive. I found the best pie of my life that way.','I’ve missed four flights. One of them turned into the best week I’ve ever had.','I get loud, then hungry, then sorry. The whole thing takes twenty minutes.','It’s gone by Friday, and there’s a kayak involved.','“Do not give this one the map.”','Get your shoes. We’re not going to sit here with it.','If I could tell you, I’d be disappointed.','My lease is up in March, and I hadn’t thought about it until right now.']},
+{t:'The Deep Diver',x:[-1,0,-2,2,0,1],y:37,j:'watchmaker',a:['Six hours on one hard problem. Then I come out blinking and want to hear everything.','I stop hearing people when I’m working. You may have to tap my shoulder.','I need to think first. You’ll get a real answer, not a fast one.','A tool you’ve never heard of. I’d be so happy.','“Disappears for a month, comes back with something amazing.”','I’m not great with words. I’ll sit right next to you while you find yours.','Known for one thing, done well. And one person who knew me before that.','I practiced this conversation in the car.']},
+{t:'The Dry Wit',x:[2,1,-1,0,1,-2],y:38,j:'court reporter',a:['The crossword, in pen, out of arrogance. You get to watch me be wrong.','I correct movie plots out loud. I’m told it’s worse in theaters.','I become very polite. If I say “interesting,” run.','Sensible shoes. I’m sorry, but have you worn sensible shoes?','“Funnier than they look.” I’ve decided to be flattered.','I read you one-star reviews of national parks until you laugh.','Older, with better chairs.','You’re already beating the last one, who brought their own salt.']},
+{t:'The Host',x:[0,2,2,-1,-1,0],y:39,j:'school principal',a:['Six people for lunch, soup on by ten, and you’re in charge of the music.','I can’t sit down at my own party. You’ll have to pull me into a chair.','I cook. We talk while I chop, so nobody has to make eye contact.','More chairs. We keep running out of chairs.','“Go there hungry, and bring a problem.”','There’s already a plate for you. Friends can come by, or nobody. You pick.','The house where everyone ends up on holidays, including the neighbors.','I’ve already decided which of my friends will like you.']},
+{t:'The Biggest Fan',x:[1,0,1,1,-2,2],y:29,j:'track coach',a:['Your thing, whatever it is. I’ll be on the sideline with snacks and a sign.','I say yes to everyone, and then there are three birthdays on the same night.','I apologize first, even when I’m right. We should talk about that someday.','That class you mentioned. You said it like a joke. It wasn’t a joke.','“Call before a job interview.” That’s my whole role in the group.','I list eleven things you did right this week. I keep track.','Loudest person at your big moment. And I’d like one of my own.','I already told my sister you’re great. I have very little to go on.']},
+{t:'The Captain',x:[-1,1,1,2,2,1],y:40,j:'fire captain',a:['Early game, big breakfast, then we fix the thing in the garage we’ve been ignoring.','I take over. If there’s a line, a grill, or a broken plan, I’m running it.','We sit down and we finish it. I don’t go to bed on a maybe.','Invested before you finish the question.','“Who do we call?” They call me.','Tell me who. Then tell me if you want help or just company.','Leading something hard, with people who’d follow me again.','I’m not looking for fun. I’ve had fun. I’m looking for good.']}];
+// portraits: skin, hair colour, hair style, shirt, extras
+// The guess: 12 possible "ideal partners", equal odds at first. Each choice moves the odds toward ideals that sit closer to the person picked.
+const B=1.7,N=C.length;
+const D=Q.map(([,w])=>C.map(k=>C.map(c=>Math.sqrt(w.reduce((s,v,a)=>s+v*(k.x[a]-c.x[a])**2,0)))));
+const pa=(q,k,a,b)=>1/(1+Math.exp(-B*(D[q][k][b]-D[q][k][a])));
+const H=p=>-p.reduce((s,v)=>s+(v>1e-12?v*Math.log(v):0),0);
+const upd=(p,q,a,b)=>{const r=p.map((v,k)=>v*pa(q,k,a,b)),s=r.reduce((x,y)=>x+y);return r.map(v=>v/s)};
+const rank=p=>p.map((v,k)=>k).sort((a,b)=>p[b]-p[a]);
+function pick(p,q,seen,said){const o=[];
+ if(q===Q.length-1){const r=rank(p);return Math.random()<.5?[r[0],r[1]]:[r[1],r[0]]}
+ for(let a=0;a<N;a++)for(let b=a+1;b<N;b++){if(seen[a]>2||seen[b]>2)continue;
+  const m=p.reduce((s,v,k)=>s+v*pa(q,k,a,b),0);let g=H(p)-m*H(upd(p,q,a,b))-(1-m)*H(upd(p,q,b,a));
+  said.forEach(([ax])=>{if(shows(q,ax,a,b))g+=.05});g-=.03*(seen[a]+seen[b]);o.push([g,a,b])}
+ o.sort((x,y)=>y[0]-x[0]);const t=o[Math.floor(Math.random()*4)];return Math.random()<.5?[t[1],t[2]]:[t[2],t[1]]}
+const shows=(q,ax,a,b)=>Q[q][1][ax]>=.5&&Math.abs(C[a].x[ax]-C[b].x[ax])>=1;
+const tally=(log,ax,sg)=>{const r=log.filter(l=>shows(l.q,ax,l.a,l.b));return[r.filter(l=>(C[l.a].x[ax]-C[l.b].x[ax])*sg>0).length,r.length]};
+
+const $=i=>document.getElementById(i),SIL=c=>`<svg class="sil" viewBox="0 0 200 230" aria-hidden="true"><path fill="${c}" d="M8 230C10 180 58 176 80 166C60 150 52 124 52 96C52 54 72 32 100 32S148 54 148 96C148 124 140 150 120 166C142 176 190 180 192 230Z"/></svg>`;
+let said=[],G;
+const go=n=>{document.querySelectorAll('section').forEach((s,i)=>s.classList.toggle('on',i===n));scrollTo(0,0)};
+$('tr').innerHTML=BTN.map(([t],i)=>`<button id="t${i}" data-i="${i}" aria-pressed="false">${t}</button>`).join('');
+const has=i=>said.some(t=>t[2]===i),paint=()=>{[...$('tr').children].forEach((x,i)=>{x.setAttribute('aria-pressed',has(i));x.disabled=said.length>1&&!has(i)});$('t-go').disabled=said.length<2};
+$('tr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(has(i))said=said.filter(t=>t[2]!==i);else if(said.length<2)said.push([BTN[i][1],BTN[i][2],i]);paint()};
+$('start').onclick=()=>go(1);
+$('t-go').onclick=()=>{G={p:Array(N).fill(1/N),seen:Array(N).fill(0),log:[],q:0};go(2);round()};
+function round(){const q=G.q,[a,b]=pick(G.p,q,G.seen,said);G.pair=[a,b];$('q').textContent=Q[q][0];$('dots').innerHTML=Q.map((_,i)=>`<i class="${i<=q?'d':''}"></i>`).join('');
+ const w=$('pair');w.classList.remove('done');w.innerHTML=[a,b].map((k,i)=>`<button class="v" id="v${i}"><span>${C[k].a[q]}</span>${SIL(i?'#f0759b':'#eab400')}</button>`).join('');[0,1].forEach(i=>$('v'+i).onclick=()=>choose(i))}
+function choose(i){const w=$('pair');if(w.classList.contains('done'))return;w.classList.add('done');$('v'+i).classList.add('pick');const a=G.pair[i],b=G.pair[1-i],q=G.q;
+ G.p=upd(G.p,q,a,b);G.seen[a]++;G.seen[b]++;G.log.push({q,a,b});G.q++;setTimeout(()=>G.q<Q.length?round():match(),480)}
+addEventListener('keydown',e=>{if($('s2').classList.contains('on')&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))choose(e.key==='ArrowLeft'?0:1)});
+function read(log,said){const s=said.map(([a,g])=>({a,g,w:POLES[a][g>0?0:1],r:tally(log,a,g)}));
+ const all=POLES.flatMap((_,a)=>[1,-1].map(g=>({a,g,w:POLES[a][g>0?0:1],r:tally(log,a,g)}))).filter(o=>o.r[1]>1).sort((x,y)=>(y.r[0]-y.r[1]/2)-(x.r[0]-x.r[1]/2));
+ const miss=s.filter(o=>o.r[1]>1&&o.r[0]*2<o.r[1]).sort((x,y)=>x.r[0]/x.r[1]-y.r[0]/y.r[1])[0],hit=s.every(o=>o.r[1]&&o.r[0]*2>o.r[1]);
+ const top=all.find(o=>!s.some(t=>t.a===o.a&&t.g===o.g)&&o.r[0]*2>o.r[1]);return{s,miss,hit,top}}
+function match(){const[r1]=rank(G.p);const R=G.R=read(G.log,said);$('m-type').textContent=C[r1].t;$('m-who').textContent=`${C[r1].y}, ${C[r1].j}. That’s all you get.`;
+ const mine=G.log.filter(l=>l.a===r1).map(l=>l.q),qs=[...mine,...[5,2,0].filter(q=>!mine.includes(q))].slice(0,2);
+ $('m-q').innerHTML=qs.map(q=>`<blockquote>${C[r1].a[q]}</blockquote>`).join('');
+ const[s0,s1]=R.s;G.line=s0.a===s1.a?`I said I wanted someone ${s0.w} and ${s1.w}. ${s0.r[0]===s1.r[0]?'I took half of each.':`When I had to choose, I went for ${(s0.r[0]>s1.r[0]?s0:s1).w}.`}`:R.miss&&R.top?`I said I wanted someone ${R.miss.w}. I kept choosing someone ${R.top.w}.`:R.hit?`I said I wanted someone ${R.s[0].w} and ${R.s[1].w}, and that’s what I chose.`:R.miss?`I said I wanted someone ${R.miss.w}. My choices disagreed.`:`I said I wanted someone ${R.s[0].w} and ${R.s[1].w}. My choices were split.`;
+ $('m-head').textContent=G.line.replace(/(^|\. )I\b/g,'$1You').replace(/\bI\b/g,'you').replace(/\bMy\b/g,'Your');
+ const up=t=>t[0].toUpperCase()+t.slice(1),isSaid=(a,g)=>said.some(t=>t[0]===a&&t[1]===g),dots=n=>'<i></i>'.repeat(n);
+ $('m-sc').innerHTML=POLES.map((p,a)=>[p,a,tally(G.log,a,1)]).sort((x,y)=>said.some(t=>t[0]===y[1])-said.some(t=>t[0]===x[1])).filter(o=>o[2][1]).map(([p,a,[k,n]])=>`<div class="ax" role="img" aria-label="${up(p[0])} ${k}, ${p[1]} ${n-k}"><b class="${isSaid(a,1)?'said':''}">${up(p[0])}</b><div class="dt">${dots(k)}</div><div class="dt">${dots(n-k)}</div><b class="${isSaid(a,-1)?'said':''}">${up(p[1])}</b></div>`).join('');
+ G.share=`Sight Unseen matched me with ${C[r1].t}. ${G.line}`;$('copy').textContent='Copy my result';go(3)}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(G.share);$('copy').textContent='Copied'}catch{$('copy').textContent='Copying is blocked here'}};
+$('again').onclick=()=>{said=[];paint();go(0)};
+window.__t={G:()=>G,C,Q,pick,upd,pa,rank,read,tally,N};
+}
+</script></body></html>

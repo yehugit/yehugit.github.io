@@ -56,4 +56,4 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .award { color: var(--red-deep); font-weight: 600; }
 .soft { color: var(--soft); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-@media (max-width: 40rem) { .nav { width: 100%; justify-content: space-between; gap: .2rem .8rem; font-size: 1rem; } }
+@media (max-width: 40rem) { .nav { width: 100%; justify-content: space-between; gap: .2rem .4rem; font-size: clamp(.8rem, 3.6vw, 1rem); } }
